@@ -65,6 +65,17 @@ def clean_dataframe(df: pd.DataFrame, table_schema: Dict) -> pd.DataFrame:
     return df
 
 
+# Text that stands for "no value" rather than real data. none, null and nat
+# match in any case. nan matches only as pandas and Python write it ("nan",
+# "NaN"), so a real word such as the surname "Nan" is kept.
+MISSING_TEXT_ANY_CASE = {"none", "null", "nat"}
+MISSING_TEXT_EXACT = {"nan", "NaN"}
+
+
+def is_missing_text(value_str: str) -> bool:
+    return value_str in MISSING_TEXT_EXACT or value_str.lower() in MISSING_TEXT_ANY_CASE
+
+
 def normalize_change_value(value: Any) -> Optional[str]:
     if value is None:
         return None
@@ -96,7 +107,7 @@ def normalize_change_value(value: Any) -> Optional[str]:
         return value.isoformat()
 
     value_str = INVISIBLE_CHARS_RE.sub("", str(value)).strip()
-    if value_str.lower() in {"nan", "none", "null", "nat"}:
+    if is_missing_text(value_str):
         return None
     return value_str if value_str else None
 
@@ -116,7 +127,7 @@ def normalize_text_value(value: Any, col_name: str) -> Optional[str]:
         return normalized
 
     value_str = INVISIBLE_CHARS_RE.sub("", str(value)).strip()
-    if value_str.lower() in {"nan", "none", "null", "nat", ""}:
+    if not value_str or is_missing_text(value_str):
         return None
     return value_str
 
