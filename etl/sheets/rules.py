@@ -649,7 +649,7 @@ ALL_RULES = {
             "Can Have URL": "No",
             "Description": "should contain ||CXO||Director||EA||GM||Head||Junior||Lead||Leader||Manager||Others||Partner||Senior Management||Senior Manager||VP",
         },
-        "head_type": {
+        "prospect_role": {
             "Can Be Nullable": "No",
             "Can Have URL": "No",
             "Description": "should contain||Below Finance Manager ||Below GCC Manager ||Below HR Manager ||Below IT Manager ||Below Procurement Manager ||Below R&D Manager ||Finance Head||GCC Head||HR Head||IT Head||Others||Procurement Head||R&D Head",
@@ -943,6 +943,11 @@ ALL_RULES = {
             "Description": "string",
         },
         "account_hq_stock_ticker": {
+            "Can Be Nullable": "Yes",
+            "Can Have URL": "No",
+            "Description": "string",
+        },
+        "account_hq_stock_exchange": {
             "Can Be Nullable": "Yes",
             "Can Have URL": "No",
             "Description": "string",

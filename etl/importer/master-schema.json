@@ -1240,7 +1240,7 @@
       },
       {
         "Table": "prospects",
-        "Column": "head_type",
+        "Column": "prospect_role",
         "Type": "TEXT",
         "Nullable": "YES",
         "Default": "",
@@ -1395,6 +1395,14 @@
       {
         "Table": "ticker",
         "Column": "account_hq_stock_ticker",
+        "Type": "TEXT",
+        "Nullable": "YES",
+        "Default": "",
+        "PK": ""
+      },
+      {
+        "Table": "ticker",
+        "Column": "account_hq_stock_exchange",
         "Type": "TEXT",
         "Nullable": "YES",
         "Default": "",

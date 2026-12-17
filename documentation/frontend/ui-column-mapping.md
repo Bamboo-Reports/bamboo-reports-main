@@ -55,7 +55,7 @@ The old `filter-column-ui-label-map.json` has moved to `documentation/archive/` 
 
 The filter sidebar is on the left side of the dashboard. Filters are grouped into three collapsible sections: **Account Attributes**, **Centre Attributes** and **Prospect Attributes** (the config section ids are `accounts`, `centers`, `prospects`).
 
-Each section can hide some filters behind a premium "Show More" reveal (`premiumFilterKeys` in `lib/config/filters.ts`). Filters with `enabled: false` are hidden and ignored by filtering (`sanitizeFilters` resets them to defaults).
+Each section lists its less-used filters under a "More" divider (`moreFilterKeys` in `lib/config/filters.ts`).
 
 **Source files:**
 - `lib/config/filters.ts`
@@ -86,9 +86,6 @@ Rows are in config order. "Premium" means the filter sits behind "Show More".
 | Sub Industry | `accountHqIndustryValues` | `account_hq_industry` | `accounts` | Multi-select | Premium |
 | Segment | `accountPrimaryNatureValues` | `account_primary_nature` | `accounts` | Multi-select | Premium |
 | NASSCOM GCC Listing Status | `accountNasscomStatusValues` | `account_nasscom_status` | `accounts` | Multi-select | Premium |
-| Source | `accountSourceValues` | `account_source` | `accounts` | Multi-select | Premium, `enabled: false` |
-| Type | `accountTypeValues` | `account_type` | `accounts` | Multi-select | Premium, `enabled: false` |
-| Coverage | `accountDataCoverageValues` | `account_data_coverage` | `accounts` | Multi-select | Premium, `enabled: false` |
 
 > **Naming trap:** the UI label "Industry" maps to `account_primary_category`, and "Sub Industry" maps to `account_hq_industry`. The column `account_hq_sub_industry` is not filterable; it appears only in the Account dialog and in exports.
 
@@ -106,7 +103,6 @@ Rows are in config order. "Premium" means the filter sits behind "Show More".
 | State | `centerStateValues` | `center_state` | `centers` | Multi-select | Premium |
 | Centre Focus | `centerFocusValues` | `center_focus` | `centers` | Multi-select | Premium. Config label is "Center Focus" |
 | Software In Use | `techSoftwareInUseKeywords` | `software_in_use` | `tech` | Keyword | Premium. Joined through `cn_unique_key`, matches with `ILIKE '%kw%'` |
-| Country | `centerCountryValues` | `center_country` | `centers` | Multi-select | Premium, `enabled: false` |
 
 ### 1.3 Prospect Attributes
 
@@ -115,7 +111,7 @@ This section has no "Show More" gating.
 | UI Label | Filter State Key | Database Column | Table | Filter Type | Notes |
 |----------|-----------------|-----------------|-------|-------------|-------|
 | Job Title | `prospectTitleKeywords` | `prospect_title` | `prospects` | Keyword | |
-| Role | `prospectHeadTypeValues` | `head_type` | `prospects` | Multi-select | Values such as "GCC Head", "HR Head" |
+| Role | `prospectHeadTypeValues` | `prospect_role` | `prospects` | Multi-select | Values such as "GCC Head", "HR Head" |
 | Seniority Level | `prospectLevelValues` | `prospect_level` | `prospects` | Multi-select | |
 | Department | `prospectDepartmentValues` | `prospect_department` | `prospects` | Multi-select | |
 | City | `prospectCityValues` | `prospect_city` | `prospects` | Multi-select | |
@@ -135,7 +131,7 @@ This section has no "Show More" gating.
 
 ## 2. Data Tables
 
-Each tab can show a paginated data table built on TanStack Table (`components/tables/data-table.tsx`, wired to the dashboard by `components/tables/use-data-table.ts`). Every column is always shown. Page size comes from `itemsPerPage` in `app/page.tsx` (default 50; the footer offers 10, 25, 50 and 100, saved per browser under `br-dashboard-page-size`) and is sent to the query routes, which clamp it to `MAX_PAGE_SIZE = 100` (`lib/dashboard/entity-query.ts`).
+Each tab can show a paginated data table built on TanStack Table (`components/tables/data-table.tsx`, wired to the dashboard by `components/tables/use-data-table.ts`). Every column is always shown. Page size comes from `itemsPerPage` in `app/page.tsx` (default 25; the footer offers 10, 25, 50 and 100, saved per browser under `br-dashboard-page-size`) and is sent to the query routes, which fall back to the same default and cap it at 100 rows. The options, default and cap are defined once in `lib/dashboard/page-size.ts`.
 
 Column labels and cells are defined per tab in the column files listed below. The Centres labels use the British spelling.
 
@@ -147,11 +143,10 @@ Column labels and cells are defined per tab in the column files listed below. Th
 |---------------|-----------|-----------------|-------|-------------|-------|
 | *(Logo)* | | `account_hq_website` | `accounts` | Company logo | Brandfetch lookup by domain; falls back to a monogram |
 | Account Name | `name` (required) | `account_global_legal_name` | `accounts` | Clickable text | Opens the Account Details dialog |
-| *(NASSCOM chip)* | | `account_nasscom_status` | `accounts` | Chip | "NASSCOM" chip when the value is `yes` (case-insensitive) |
 | *(Visibility note chip)* | | `account_visibility`, `account_visibility_note` | `accounts` | Chip | Shows the note when `account_visibility = 'exclude'` and a note exists |
+| Location | `location` | `account_hq_city` + `account_hq_state` + `account_hq_country` | `accounts` | Computed text | `formatAccountLocation`: the city, else the state, else the country; blank and `TBA` values are skipped. Sorts by the same place it shows |
 | Sub Industry | `industry` | `account_hq_industry` | `accounts` | Text | |
 | Revenue Range | `revenue` | `account_hq_revenue_range` | `accounts` | Text | Bucketed range string |
-| GCC Aggregate Headcount (India) | `employees` | `account_center_employees_range` | `accounts` | Text | Bucketed range string |
 
 ### 2.2 Centres Table
 
@@ -161,7 +156,7 @@ Column labels and cells are defined per tab in the column files listed below. Th
 |---------------|-----------|-----------------|-------|-------------|-------|
 | *(Logo)* | | `center_account_website` | `centers` | Company logo | Brandfetch lookup by parent account domain |
 | Centre Name | `name` (required) | `center_name` | `centers` | Clickable text | Opens the Centre Details dialog; second line shows `account_global_legal_name` |
-| Location | `location` | `center_city` + `center_state` | `centers` | Computed text | `formatCenterLocation` ("City, State") |
+| Location | `location` | `center_city` + `center_state` + `center_country` | `centers` | Computed text | `formatCenterLocation`: the city, else the state, else the country, else "India"; blank and `TBA` values are skipped |
 | Centre Type | `type` | `center_type` | `centers` | Text | |
 | Centre Headcount | `employees` | `center_employees_range` | `centers` | Text | Bucketed range string |
 
@@ -175,7 +170,7 @@ The row context menu also uses `center_website` and `center_linkedin`. `cn_uniqu
 |---------------|-----------|-----------------|-------|-------------|-------|
 | *(Avatar)* | `avatar` (required) | `prospect_full_name` or `prospect_first_name` + `prospect_last_name` | `prospects` | Initials badge | |
 | Name | `name` (required) | `prospect_full_name` or `prospect_first_name` + `prospect_last_name` | `prospects` | Clickable text | Opens the Prospect Details dialog; second line shows `account_global_legal_name` |
-| Location | `location` | `prospect_city` + `prospect_state` + `prospect_country` | `prospects` | Computed text | `formatProspectLocation`: "City, State", falls back to country; `TBA` values are skipped |
+| Location | `location` | `prospect_city` + `prospect_state` + `prospect_country` | `prospects` | Computed text | `formatProspectLocation`: the city, else the state, else the country, else "India"; blank and `TBA` values are skipped |
 | Job Title | `title` | `prospect_title` | `prospects` | Text | |
 | Department | `department` | `prospect_department` | `prospects` | Text | |
 
@@ -236,7 +231,6 @@ A tabbed dialog with **Account Info**, **Centres** and **Prospects** tabs. The C
 | Market Cap | `financialData.marketCap` | Caption: ticker and exchange. Shown only when financial data loaded. |
 | Net Profit | `financialData.netProfit` | Same as above |
 | Employees | `account_hq_employee_count` (caption: `account_hq_employee_range`) | |
-| Annual Revenue (FY) chart | `financialData.annualRevenueSeries` | Array of `{ label, revenue }`, Recharts area chart |
 
 Financial data is fetched on the client by `requestAccountFinancialInfo(ticker)` in `lib/finance/request-client.ts`, which calls the authenticated, rate-limited `/api/financials?ticker=...` route. It loads only when the account has a ticker and the Account Info tab is open. It replaces the former `getAccountFinancialInfo` server action.
 
@@ -273,13 +267,13 @@ Quick filters: **Centre Type** (`center_type`) and **Headcount Range** (`center_
 
 #### Prospects Tab
 
-Quick filters: **Head Type** (`head_type`), **Department** (`prospect_department`), **Level** (`prospect_level`). Results are `ProspectGridCard`s (`components/cards/prospect-grid-card.tsx`), 6 per page:
+Quick filters: **Head Type** (`prospect_role`), **Department** (`prospect_department`), **Level** (`prospect_level`). Results are `ProspectGridCard`s (`components/cards/prospect-grid-card.tsx`), 6 per page:
 
 | Card Element | Database Column | Table |
 |--------------|----------------|-------|
 | Name | `prospect_full_name` or `prospect_first_name` + `prospect_last_name` | `prospects` |
 | Account | `account_global_legal_name` | `prospects` |
-| GCC Head / HR Head badge | `head_type` | `prospects` |
+| GCC Head / HR Head badge | `prospect_role` | `prospects` |
 | Location | `prospect_city` + `prospect_state` + `prospect_country` | `prospects` |
 | Department | `prospect_department` | `prospects` |
 | Level | `prospect_level` | `prospects` |
@@ -366,7 +360,7 @@ Tech treemap (section 4.2) over `tech` rows where `cn_unique_key` matches.
 | Account link | `account_global_legal_name` (opens the Account dialog) | `prospects` |
 | Email icon link | `prospect_email` | `prospects` |
 | LinkedIn icon link | `prospect_linkedin_url` | `prospects` |
-| GCC Head / HR Head badge | `head_type` | `prospects` |
+| GCC Head / HR Head badge | `prospect_role` | `prospects` |
 | Engaged badge | `prospect_engaged` (shown when the value is `yes`) | `prospects` |
 
 #### Profile
@@ -394,7 +388,7 @@ Shown only for engaged prospects with a `ps_unique_key`. Loaded from `/api/prosp
 
 #### More Contacts From {account}
 
-Other prospects of the same account, with quick filters **Head Type** (`head_type`), **Department** (`prospect_department`) and **Level** (`prospect_level`), shown as prospect grid cards.
+Other prospects of the same account, with quick filters **Head Type** (`prospect_role`), **Department** (`prospect_department`) and **Level** (`prospect_level`), shown as prospect grid cards.
 
 ---
 
@@ -643,7 +637,7 @@ Columns referenced by the UI, by table. "Export" is omitted: every column of `ac
 |--------|---------|
 | `account_global_legal_name` | Prospects table, Prospect dialog, Account dialog (Prospects tab) |
 | `center_name` | Prospect dialog (Centre) |
-| `head_type` | Filter (Role), Prospect dialog and grid card badges, quick filters (Head Type) |
+| `prospect_role` | Filter (Role), Prospect dialog and grid card badges, quick filters (Head Type) |
 | `prospect_city` | Filter, Prospects table, Prospect dialog |
 | `prospect_country` | Prospects table (fallback), Prospect dialog |
 | `prospect_current_year` | Prospect dialog (Current Role Since) |

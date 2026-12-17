@@ -124,7 +124,7 @@ TABLE_DEFS: Dict[str, Dict[str, Any]] = {
             "CREATE INDEX IF NOT EXISTS prospects_department_idx ON public.prospects (prospect_department);",
             "CREATE INDEX IF NOT EXISTS prospects_level_idx ON public.prospects (prospect_level);",
             "CREATE INDEX IF NOT EXISTS prospects_engaged_idx ON public.prospects (prospect_engaged);",
-            "CREATE INDEX IF NOT EXISTS prospects_head_type_idx ON public.prospects (head_type);",
+            "CREATE INDEX IF NOT EXISTS prospects_prospect_role_idx ON public.prospects (prospect_role);",
             "CREATE INDEX IF NOT EXISTS prospects_center_name_idx ON public.prospects (center_name);",
             "CREATE INDEX IF NOT EXISTS prospects_city_idx ON public.prospects (prospect_city);",
             "CREATE INDEX IF NOT EXISTS prospects_title_trgm_idx ON public.prospects USING gin (prospect_title gin_trgm_ops);",

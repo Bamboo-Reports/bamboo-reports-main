@@ -29,7 +29,7 @@ export const CENTER_COLUMNS = [
 
 export const PROSPECT_COLUMNS = [
   "ps_unique_key", "account_global_legal_name", "prospect_full_name", "prospect_first_name",
-  "prospect_last_name", "prospect_title", "prospect_department", "prospect_level", "head_type",
+  "prospect_last_name", "prospect_title", "prospect_department", "prospect_level", "prospect_role",
   "prospect_linkedin_url", "prospect_email", "prospect_city", "prospect_state", "prospect_country",
   "prospect_in_company_year", "prospect_current_year", "center_name",
   "last_review_date", "email_verification_date", "contact_status", "prospect_engaged",
@@ -63,19 +63,19 @@ export const ACCOUNT_PROJECTION = [
 export const TAB_SORT_COLUMNS: Record<"accounts" | "centers" | "prospects", Record<string, string>> = {
   accounts: {
     name: "account_global_legal_name",
+    location: "location",
     industry: "account_hq_industry",
     revenue: "account_hq_revenue_range",
-    employees: "account_center_employees_range",
   },
   centers: {
     name: "center_name",
-    location: "center_city",
+    location: "location",
     type: "center_type",
     employees: "center_employees_range",
   },
   prospects: {
     name: "prospect_full_name",
-    location: "prospect_city",
+    location: "location",
     title: "prospect_title",
     department: "prospect_department",
   },

@@ -46,7 +46,7 @@ gated("filtering-sql parity against the real Neon warehouse", () => {
     functions = (await sql.query(`select cn_unique_key, function_name from functions`)) as unknown as FnRow[]
     tech = (await sql.query(`select cn_unique_key, software_in_use from tech`)) as unknown as Tech[]
     prospects = (await sql.query(
-      `select ctid::text as _rid, ps_unique_key, account_global_legal_name, prospect_department, head_type,
+      `select ctid::text as _rid, ps_unique_key, account_global_legal_name, prospect_department, prospect_role,
         prospect_level, prospect_city, prospect_title from prospects`
     )) as unknown as (Prospect & { _rid: string })[]
 
@@ -85,12 +85,12 @@ gated("filtering-sql parity against the real Neon warehouse", () => {
 
   async function parity(overrides: Partial<Filters>) {
     const filters = createDefaultFilters({ accountHqRevenueRange: WIDE, ...overrides })
-    const engine = getFilteredData(accounts, centers, functions, [], prospects, tech, filters, {})
+    const engine = getFilteredData(accounts, centers, functions, [], prospects, tech, filters)
 
-    const sqlAccounts = await runSql(buildAccountsQuery(filters, {}, { orderBy: null }), "account_global_legal_name")
-    const sqlCenters = await runSql(buildCentersQuery(filters, {}, { orderBy: null }), "cn_unique_key")
+    const sqlAccounts = await runSql(buildAccountsQuery(filters, { orderBy: null }), "account_global_legal_name")
+    const sqlCenters = await runSql(buildCentersQuery(filters, { orderBy: null }), "cn_unique_key")
     const sqlProspects = await runSql(
-      buildProspectsQuery(filters, {}, { orderBy: null, columns: "ctid::text as _rid" }),
+      buildProspectsQuery(filters, { orderBy: null, columns: "ctid::text as _rid" }),
       "_rid"
     )
 
