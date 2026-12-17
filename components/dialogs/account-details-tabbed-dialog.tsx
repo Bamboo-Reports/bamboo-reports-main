@@ -181,11 +181,11 @@ export function AccountDetailsDialog({
 
   // Prospect filters cascade the same way (head type, department, level).
   const prospectMatches = (p: Prospect, skip: "head" | "dept" | "level" | null) =>
-    (skip === "head" || prospectHeadTypeFilter.size === 0 || prospectHeadTypeFilter.has((p.head_type ?? "").trim())) &&
+    (skip === "head" || prospectHeadTypeFilter.size === 0 || prospectHeadTypeFilter.has((p.prospect_role ?? "").trim())) &&
     (skip === "dept" || prospectDeptFilter.size === 0 || prospectDeptFilter.has((p.prospect_department ?? "").trim())) &&
     (skip === "level" || prospectLevelFilter.size === 0 || prospectLevelFilter.has((p.prospect_level ?? "").trim()))
   const prospectHeadTypeOptions = useMemo(
-    () => sortByCount(accountProspects.filter((p) => prospectMatches(p, "head")).map((p) => (p.head_type ?? "").trim())),
+    () => sortByCount(accountProspects.filter((p) => prospectMatches(p, "head")).map((p) => (p.prospect_role ?? "").trim())),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [accountProspects, prospectDeptFilter, prospectLevelFilter]
   )

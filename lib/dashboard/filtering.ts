@@ -266,7 +266,7 @@ export function getFilteredData(
     if (hasAccountFilters && !accountNameSet.has(prospect.account_global_legal_name)) continue
     const matchesProspect =
       matchProspectDepartment(prospect.prospect_department) &&
-      matchProspectHeadType(prospect.head_type) &&
+      matchProspectHeadType(prospect.prospect_role) &&
       matchProspectLevel(prospect.prospect_level) &&
       matchProspectEngaged(prospect.prospect_engaged) &&
       matchProspectCity(prospect.prospect_city) &&
@@ -486,7 +486,7 @@ export function getAvailableOptions(
       countValues(getFacetData("prospectDepartmentValues").filteredProspects, (prospect) => prospect.prospect_department)
     ),
     prospectHeadTypeValues: mapToSortedArray(
-      countValues(getFacetData("prospectHeadTypeValues").filteredProspects, (prospect) => prospect.head_type)
+      countValues(getFacetData("prospectHeadTypeValues").filteredProspects, (prospect) => prospect.prospect_role)
     ),
     prospectLevelValues: mapToSortedArray(
       countValues(getFacetData("prospectLevelValues").filteredProspects, (prospect) => prospect.prospect_level)

@@ -111,7 +111,7 @@ This section has no "Show More" gating.
 | UI Label | Filter State Key | Database Column | Table | Filter Type | Notes |
 |----------|-----------------|-----------------|-------|-------------|-------|
 | Job Title | `prospectTitleKeywords` | `prospect_title` | `prospects` | Keyword | |
-| Role | `prospectHeadTypeValues` | `head_type` | `prospects` | Multi-select | Values such as "GCC Head", "HR Head" |
+| Role | `prospectHeadTypeValues` | `prospect_role` | `prospects` | Multi-select | Values such as "GCC Head", "HR Head" |
 | Seniority Level | `prospectLevelValues` | `prospect_level` | `prospects` | Multi-select | |
 | Department | `prospectDepartmentValues` | `prospect_department` | `prospects` | Multi-select | |
 | City | `prospectCityValues` | `prospect_city` | `prospects` | Multi-select | |
@@ -267,13 +267,13 @@ Quick filters: **Centre Type** (`center_type`) and **Headcount Range** (`center_
 
 #### Prospects Tab
 
-Quick filters: **Head Type** (`head_type`), **Department** (`prospect_department`), **Level** (`prospect_level`). Results are `ProspectGridCard`s (`components/cards/prospect-grid-card.tsx`), 6 per page:
+Quick filters: **Head Type** (`prospect_role`), **Department** (`prospect_department`), **Level** (`prospect_level`). Results are `ProspectGridCard`s (`components/cards/prospect-grid-card.tsx`), 6 per page:
 
 | Card Element | Database Column | Table |
 |--------------|----------------|-------|
 | Name | `prospect_full_name` or `prospect_first_name` + `prospect_last_name` | `prospects` |
 | Account | `account_global_legal_name` | `prospects` |
-| GCC Head / HR Head badge | `head_type` | `prospects` |
+| GCC Head / HR Head badge | `prospect_role` | `prospects` |
 | Location | `prospect_city` + `prospect_state` + `prospect_country` | `prospects` |
 | Department | `prospect_department` | `prospects` |
 | Level | `prospect_level` | `prospects` |
@@ -360,7 +360,7 @@ Tech treemap (section 4.2) over `tech` rows where `cn_unique_key` matches.
 | Account link | `account_global_legal_name` (opens the Account dialog) | `prospects` |
 | Email icon link | `prospect_email` | `prospects` |
 | LinkedIn icon link | `prospect_linkedin_url` | `prospects` |
-| GCC Head / HR Head badge | `head_type` | `prospects` |
+| GCC Head / HR Head badge | `prospect_role` | `prospects` |
 | Engaged badge | `prospect_engaged` (shown when the value is `yes`) | `prospects` |
 
 #### Profile
@@ -388,7 +388,7 @@ Shown only for engaged prospects with a `ps_unique_key`. Loaded from `/api/prosp
 
 #### More Contacts From {account}
 
-Other prospects of the same account, with quick filters **Head Type** (`head_type`), **Department** (`prospect_department`) and **Level** (`prospect_level`), shown as prospect grid cards.
+Other prospects of the same account, with quick filters **Head Type** (`prospect_role`), **Department** (`prospect_department`) and **Level** (`prospect_level`), shown as prospect grid cards.
 
 ---
 
@@ -637,7 +637,7 @@ Columns referenced by the UI, by table. "Export" is omitted: every column of `ac
 |--------|---------|
 | `account_global_legal_name` | Prospects table, Prospect dialog, Account dialog (Prospects tab) |
 | `center_name` | Prospect dialog (Centre) |
-| `head_type` | Filter (Role), Prospect dialog and grid card badges, quick filters (Head Type) |
+| `prospect_role` | Filter (Role), Prospect dialog and grid card badges, quick filters (Head Type) |
 | `prospect_city` | Filter, Prospects table, Prospect dialog |
 | `prospect_country` | Prospects table (fallback), Prospect dialog |
 | `prospect_current_year` | Prospect dialog (Current Role Since) |

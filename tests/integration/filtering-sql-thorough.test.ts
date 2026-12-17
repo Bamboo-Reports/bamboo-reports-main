@@ -44,7 +44,7 @@ gated("filtering-sql thorough cross-attribute report", () => {
     centers = (await sql.query(`select cn_unique_key, account_global_legal_name, center_type, center_focus, center_city, center_state, center_country, center_employees_range, center_status, center_inc_year from centers`)) as unknown as Center[]
     functions = (await sql.query(`select cn_unique_key, function_name from functions`)) as unknown as FnRow[]
     tech = (await sql.query(`select cn_unique_key, software_in_use from tech`)) as unknown as Tech[]
-    prospects = (await sql.query(`select ctid::text as _rid, ps_unique_key, account_global_legal_name, prospect_department, head_type, prospect_level, prospect_city, prospect_title from prospects`)) as unknown as (Prospect & { _rid: string })[]
+    prospects = (await sql.query(`select ctid::text as _rid, ps_unique_key, account_global_legal_name, prospect_department, prospect_role, prospect_level, prospect_city, prospect_title from prospects`)) as unknown as (Prospect & { _rid: string })[]
 
     const derive: Array<[string, string, string]> = [
       ["region", "accounts", "account_hq_region"], ["country", "accounts", "account_hq_country"],
@@ -55,7 +55,7 @@ gated("filtering-sql thorough cross-attribute report", () => {
       ["centerCity", "centers", "center_city"], ["centerState", "centers", "center_state"],
       ["centerStatus", "centers", "center_status"], ["centerEmpRange", "centers", "center_employees_range"],
       ["fn", "functions", "function_name"], ["software", "tech", "software_in_use"],
-      ["dept", "prospects", "prospect_department"], ["head", "prospects", "head_type"],
+      ["dept", "prospects", "prospect_department"], ["head", "prospects", "prospect_role"],
       ["level", "prospects", "prospect_level"], ["prospectCity", "prospects", "prospect_city"],
       ["title", "prospects", "prospect_title"],
     ]

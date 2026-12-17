@@ -100,7 +100,7 @@ Columns:
 - `center_name`
 - `prospect_full_name`, `prospect_first_name`, `prospect_last_name`
 - `prospect_title`, `prospect_in_company_year`, `prospect_current_year`
-- `prospect_department`, `prospect_level`, `head_type`
+- `prospect_department`, `prospect_level`, `prospect_role`
 - `prospect_linkedin_url`, `prospect_other_source_url`, `prospect_email`, `prospect_phone`
 - `prospect_engaged`
 - `prospect_city`, `prospect_state`, `prospect_country`

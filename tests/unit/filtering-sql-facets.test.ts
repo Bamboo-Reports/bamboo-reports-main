@@ -23,7 +23,7 @@ const FACETS: Spec[] = [
   { key: "centerStatusValues", entity: "centers", column: "center_status" },
   { key: "functionNameValues", entity: "functions", column: "function_name" },
   { key: "prospectDepartmentValues", entity: "prospects", column: "prospect_department" },
-  { key: "prospectHeadTypeValues", entity: "prospects", column: "head_type" },
+  { key: "prospectHeadTypeValues", entity: "prospects", column: "prospect_role" },
   { key: "prospectLevelValues", entity: "prospects", column: "prospect_level" },
   { key: "prospectCityValues", entity: "prospects", column: "prospect_city" },
 ]
@@ -63,7 +63,7 @@ function ce(cn: string, account: string, type: string, focus: string, city: stri
 }
 function fn(cn: string, name: string) { return { cn_unique_key: cn, function_name: name } }
 function pr(id: string, account: string, dept: string, head: string, level: string, city: string) {
-  return { ps_unique_key: id, account_global_legal_name: account, prospect_department: dept, head_type: head, prospect_level: level, prospect_city: city, prospect_title: `${level} of ${dept}` }
+  return { ps_unique_key: id, account_global_legal_name: account, prospect_department: dept, prospect_role: head, prospect_level: level, prospect_city: city, prospect_title: `${level} of ${dept}` }
 }
 
 let pool: { query: (text: string, values?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }
@@ -82,13 +82,13 @@ beforeAll(async () => {
   await pool.query(`create table centers (cn_unique_key text, account_global_legal_name text, center_type text, center_focus text, center_city text, center_state text, center_country text, center_employees_range text, center_status text, center_inc_year int)`)
   await pool.query(`create table functions (cn_unique_key text, function_name text)`)
   await pool.query(`create table tech (cn_unique_key text, software_in_use text)`)
-  await pool.query(`create table prospects (ps_unique_key text, account_global_legal_name text, prospect_department text, head_type text, prospect_level text, prospect_city text, prospect_title text)`)
+  await pool.query(`create table prospects (ps_unique_key text, account_global_legal_name text, prospect_department text, prospect_role text, prospect_level text, prospect_city text, prospect_title text)`)
   const accCols = ["account_global_legal_name", "account_hq_region", "account_hq_country", "account_hq_industry", "account_data_coverage", "account_source", "account_type", "account_primary_category", "account_primary_nature", "account_nasscom_status", "account_hq_employee_range", "account_center_employees_range", "account_hq_revenue", "years_in_india", "account_visibility"]
   const cenCols = ["cn_unique_key", "account_global_legal_name", "center_type", "center_focus", "center_city", "center_state", "center_country", "center_employees_range", "center_status", "center_inc_year"]
   await insert("accounts", accCols, accounts as unknown as Record<string, unknown>[])
   await insert("centers", cenCols, centers as unknown as Record<string, unknown>[])
   await insert("functions", ["cn_unique_key", "function_name"], functions as unknown as Record<string, unknown>[])
-  await insert("prospects", ["ps_unique_key", "account_global_legal_name", "prospect_department", "head_type", "prospect_level", "prospect_city", "prospect_title"], prospects as unknown as Record<string, unknown>[])
+  await insert("prospects", ["ps_unique_key", "account_global_legal_name", "prospect_department", "prospect_role", "prospect_level", "prospect_city", "prospect_title"], prospects as unknown as Record<string, unknown>[])
 })
 
 const norm = (opts: FilterOption[]) =>

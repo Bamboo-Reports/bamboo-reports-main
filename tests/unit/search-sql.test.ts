@@ -23,10 +23,10 @@ const centers = [
 ] as unknown as Center[]
 
 const prospects = [
-  { ps_unique_key: "p1", prospect_full_name: "Jane Smith", prospect_first_name: null, prospect_last_name: null, prospect_title: "VP Engineering", head_type: "IT Head", account_global_legal_name: "Acme Corp", center_name: "Acme NYC", prospect_email: "jane@acme.com" },
-  { ps_unique_key: "p2", prospect_full_name: null, prospect_first_name: "John", prospect_last_name: "Doe", prospect_title: "CFO", head_type: null, account_global_legal_name: "Beta Auto AG", center_name: null, prospect_email: "john.doe@beta.com" },
-  { ps_unique_key: "p4", prospect_full_name: "Sean O'Brien", prospect_first_name: null, prospect_last_name: null, prospect_title: "Director", head_type: null, account_global_legal_name: "O’Reilly Media", center_name: null, prospect_email: "sean@oreilly.com" },
-  { ps_unique_key: "p3", prospect_full_name: "Alice Wong", prospect_first_name: null, prospect_last_name: null, prospect_title: "Head of HR", head_type: null, account_global_legal_name: "Globex", center_name: null, prospect_email: "alice@globex.com" },
+  { ps_unique_key: "p1", prospect_full_name: "Jane Smith", prospect_first_name: null, prospect_last_name: null, prospect_title: "VP Engineering", prospect_role: "IT Head", account_global_legal_name: "Acme Corp", center_name: "Acme NYC", prospect_email: "jane@acme.com" },
+  { ps_unique_key: "p2", prospect_full_name: null, prospect_first_name: "John", prospect_last_name: "Doe", prospect_title: "CFO", prospect_role: null, account_global_legal_name: "Beta Auto AG", center_name: null, prospect_email: "john.doe@beta.com" },
+  { ps_unique_key: "p4", prospect_full_name: "Sean O'Brien", prospect_first_name: null, prospect_last_name: null, prospect_title: "Director", prospect_role: null, account_global_legal_name: "O’Reilly Media", center_name: null, prospect_email: "sean@oreilly.com" },
+  { ps_unique_key: "p3", prospect_full_name: "Alice Wong", prospect_first_name: null, prospect_last_name: null, prospect_title: "Head of HR", prospect_role: null, account_global_legal_name: "Globex", center_name: null, prospect_email: "alice@globex.com" },
 ] as unknown as Prospect[]
 
 let pool: { query: (t: string, v?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }
@@ -42,11 +42,11 @@ beforeAll(async () => {
   await pool.query(`create table accounts (account_global_legal_name text, account_hq_industry text, account_hq_country text)`)
   await pool.query(`create table alias (account_global_legal_name text, abbreviated_name text, brand_name text, short_legal_name text, currently_known_as text, flagship_products text)`)
   await pool.query(`create table centers (cn_unique_key text, center_name text, account_global_legal_name text, center_city text, center_state text, center_country text)`)
-  await pool.query(`create table prospects (ps_unique_key text, prospect_full_name text, prospect_first_name text, prospect_last_name text, prospect_title text, head_type text, account_global_legal_name text, center_name text, prospect_email text)`)
+  await pool.query(`create table prospects (ps_unique_key text, prospect_full_name text, prospect_first_name text, prospect_last_name text, prospect_title text, prospect_role text, account_global_legal_name text, center_name text, prospect_email text)`)
   await ins("accounts", ["account_global_legal_name", "account_hq_industry", "account_hq_country"], accounts as unknown as Record<string, unknown>[])
   await ins("alias", ["account_global_legal_name", "abbreviated_name", "brand_name", "short_legal_name", "currently_known_as", "flagship_products"], aliases as unknown as Record<string, unknown>[])
   await ins("centers", ["cn_unique_key", "center_name", "account_global_legal_name", "center_city", "center_state", "center_country"], centers as unknown as Record<string, unknown>[])
-  await ins("prospects", ["ps_unique_key", "prospect_full_name", "prospect_first_name", "prospect_last_name", "prospect_title", "head_type", "account_global_legal_name", "center_name", "prospect_email"], prospects as unknown as Record<string, unknown>[])
+  await ins("prospects", ["ps_unique_key", "prospect_full_name", "prospect_first_name", "prospect_last_name", "prospect_title", "prospect_role", "account_global_legal_name", "center_name", "prospect_email"], prospects as unknown as Record<string, unknown>[])
 })
 
 const index = () => buildSearchIndex(accounts, centers, prospects, aliases)

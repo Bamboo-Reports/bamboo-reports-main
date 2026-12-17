@@ -85,7 +85,7 @@ export function buildSearchIndex(
   const prospectEntries = prospects.map((p) => {
     const fullName = p.prospect_full_name ?? `${p.prospect_first_name ?? ""} ${p.prospect_last_name ?? ""}`.trim()
     const title = p.prospect_title ?? ""
-    const headType = p.head_type ?? ""
+    const headType = p.prospect_role ?? ""
     const account = p.account_global_legal_name
     const center = p.center_name ?? ""
     const email = p.prospect_email ?? ""

@@ -88,7 +88,7 @@ const PROSPECT_FULLNAME =
 
 export function buildProspectSearch(term: string, limit: number = MAX_PER_GROUP): SearchQueries {
   const m = matcher(term)
-  const fields = [`(${PROSPECT_FULLNAME})`, "prospect_title", "head_type", "account_global_legal_name", "center_name", "prospect_email", "ps_unique_key"]
+  const fields = [`(${PROSPECT_FULLNAME})`, "prospect_title", "prospect_role", "account_global_legal_name", "center_name", "prospect_email", "ps_unique_key"]
   const where = (p: string) => `(${fields.map((f) => m.like(f, p)).join(" or ")})`
   return {
     items: {

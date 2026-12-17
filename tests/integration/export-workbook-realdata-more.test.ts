@@ -140,7 +140,7 @@ gated("export-by-filter workbook sanity matrix (10 combos) against the real ware
     functions = (await sql.query(`select cn_unique_key, function_name from functions`)) as unknown as FnRow[]
     tech = (await sql.query(`select cn_unique_key, software_in_use from tech`)) as unknown as Tech[]
     prospects = (await sql.query(
-      `select ps_unique_key, account_global_legal_name, prospect_department, head_type,
+      `select ps_unique_key, account_global_legal_name, prospect_department, prospect_role,
         prospect_level, prospect_city, prospect_title from prospects`
     )) as unknown as Prospect[]
     serviceKeys = (await sql.query(`select cn_unique_key from services`)) as unknown as Array<{

@@ -134,11 +134,11 @@ export function ProspectDetailsDialog({
 
   // Cascading filters: each list shows the values left once the other two filters apply.
   const matches = (c: Prospect, skip: "head" | "dept" | "level" | null) =>
-    (skip === "head" || headTypeFilter.size === 0 || headTypeFilter.has((c.head_type ?? "").trim())) &&
+    (skip === "head" || headTypeFilter.size === 0 || headTypeFilter.has((c.prospect_role ?? "").trim())) &&
     (skip === "dept" || deptFilter.size === 0 || deptFilter.has((c.prospect_department ?? "").trim())) &&
     (skip === "level" || levelFilter.size === 0 || levelFilter.has((c.prospect_level ?? "").trim()))
   const headTypeOptions = useMemo(
-    () => sortByCount(companyContacts.filter((c) => matches(c, "head")).map((c) => (c.head_type ?? "").trim())),
+    () => sortByCount(companyContacts.filter((c) => matches(c, "head")).map((c) => (c.prospect_role ?? "").trim())),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [companyContacts, deptFilter, levelFilter]
   )
@@ -231,7 +231,7 @@ export function ProspectDetailsDialog({
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("")
   const engaged = isEngagedProspect(p)
-  const headType = p.head_type?.trim()
+  const headType = p.prospect_role?.trim()
   const showHeadType = Boolean(headType && headType.toLowerCase() !== "others")
 
   return (

@@ -284,7 +284,7 @@ export const FILTER_SECTIONS: FilterSectionConfig[] = [
         key: "prospectHeadTypeValues",
         label: "Role",
         type: "multi-select",
-        column: "head_type",
+        column: "prospect_role",
         table: "prospects",
       },
       {

@@ -59,7 +59,7 @@ export const ProspectGridCard = memo(({ prospect, onClick }: ProspectGridCardPro
                 </h3>
                 <TruncatedText text={accountName} className="text-sm text-muted-foreground mt-1" />
               </div>
-              {isHighlightedHeadType(prospect.head_type) && <HeadTypeBadge headType={prospect.head_type!} />}
+              {isHighlightedHeadType(prospect.prospect_role) && <HeadTypeBadge headType={prospect.prospect_role!} />}
               {isEngagedProspect(prospect) && <EngagedIcon className="mt-0.5" />}
             </div>
             <div className="mt-auto flex flex-col gap-4">

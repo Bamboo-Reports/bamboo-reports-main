@@ -163,7 +163,7 @@ export interface Prospect {
   prospect_title: string | null
   prospect_in_company_year?: string | null
   prospect_current_year?: string | null
-  head_type?: string | null
+  prospect_role?: string | null
   prospect_department: string | null
   prospect_level: string | null
   prospect_linkedin_url: string | null

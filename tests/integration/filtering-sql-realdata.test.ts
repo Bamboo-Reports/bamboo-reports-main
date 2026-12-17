@@ -46,7 +46,7 @@ gated("filtering-sql parity against the real Neon warehouse", () => {
     functions = (await sql.query(`select cn_unique_key, function_name from functions`)) as unknown as FnRow[]
     tech = (await sql.query(`select cn_unique_key, software_in_use from tech`)) as unknown as Tech[]
     prospects = (await sql.query(
-      `select ctid::text as _rid, ps_unique_key, account_global_legal_name, prospect_department, head_type,
+      `select ctid::text as _rid, ps_unique_key, account_global_legal_name, prospect_department, prospect_role,
         prospect_level, prospect_city, prospect_title from prospects`
     )) as unknown as (Prospect & { _rid: string })[]
 

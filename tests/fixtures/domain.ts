@@ -87,7 +87,7 @@ export function makeProspect(overrides: Partial<Prospect> = {}): Prospect {
     prospect_first_name: "Ada",
     prospect_last_name: "Lovelace",
     prospect_title: "VP Engineering",
-    head_type: "Decision Maker",
+    prospect_role: "Decision Maker",
     prospect_department: "Engineering",
     prospect_level: "VP",
     prospect_linkedin_url: "https://linkedin.com/in/ada",

@@ -232,7 +232,7 @@ function accountPredicate(f: Filters, p: Params): string {
 function prospectPredicate(f: Filters, p: Params): string {
   return andAll([
     valueClause("prospect_department", f.prospectDepartmentValues, p),
-    valueClause("head_type", f.prospectHeadTypeValues, p),
+    valueClause("prospect_role", f.prospectHeadTypeValues, p),
     valueClause("prospect_level", f.prospectLevelValues, p),
     valueClause("prospect_engaged", f.prospectEngagedValues, p),
     valueClause("prospect_city", f.prospectCityValues, p),

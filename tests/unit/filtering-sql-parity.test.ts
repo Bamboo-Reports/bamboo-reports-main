@@ -88,7 +88,7 @@ function t(cn: string | null, sw: string | null) {
 function pr(id: string, account: string, o: Record<string, unknown>) {
   return {
     ps_unique_key: id, account_global_legal_name: account, prospect_department: o.dept,
-    head_type: o.head, prospect_level: o.level, prospect_city: o.city, prospect_title: o.title,
+    prospect_role: o.head, prospect_level: o.level, prospect_city: o.city, prospect_title: o.title,
   }
 }
 
@@ -121,14 +121,14 @@ beforeAll(async () => {
   await pool.query(`create table functions (cn_unique_key text, function_name text)`)
   await pool.query(`create table tech (cn_unique_key text, software_in_use text)`)
   await pool.query(`create table prospects (
-    ps_unique_key text, account_global_legal_name text, prospect_department text, head_type text,
+    ps_unique_key text, account_global_legal_name text, prospect_department text, prospect_role text,
     prospect_level text, prospect_city text, prospect_title text)`)
 
   await insertRows("accounts", ["account_global_legal_name", "account_hq_region", "account_hq_country", "account_hq_industry", "account_data_coverage", "account_source", "account_type", "account_primary_category", "account_primary_nature", "account_nasscom_status", "account_hq_employee_range", "account_center_employees_range", "account_hq_revenue", "years_in_india", "account_visibility"], accounts as unknown as Record<string, unknown>[])
   await insertRows("centers", ["cn_unique_key", "account_global_legal_name", "center_type", "center_focus", "center_city", "center_state", "center_country", "center_employees_range", "center_status", "center_inc_year"], centers as unknown as Record<string, unknown>[])
   await insertRows("functions", ["cn_unique_key", "function_name"], functions as unknown as Record<string, unknown>[])
   await insertRows("tech", ["cn_unique_key", "software_in_use"], tech as unknown as Record<string, unknown>[])
-  await insertRows("prospects", ["ps_unique_key", "account_global_legal_name", "prospect_department", "head_type", "prospect_level", "prospect_city", "prospect_title"], prospects as unknown as Record<string, unknown>[])
+  await insertRows("prospects", ["ps_unique_key", "account_global_legal_name", "prospect_department", "prospect_role", "prospect_level", "prospect_city", "prospect_title"], prospects as unknown as Record<string, unknown>[])
 })
 
 // ---------------------------------------------------------------------------

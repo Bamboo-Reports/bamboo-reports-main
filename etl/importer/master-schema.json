@@ -1240,7 +1240,7 @@
       },
       {
         "Table": "prospects",
-        "Column": "head_type",
+        "Column": "prospect_role",
         "Type": "TEXT",
         "Nullable": "YES",
         "Default": "",
