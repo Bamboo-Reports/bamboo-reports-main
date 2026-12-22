@@ -193,7 +193,7 @@ This is the single troubleshooting table for the app; the README links here.
 | **Styles missing** | `globals.css` | Ensure Tailwind directives are present and `tailwind.config.ts` includes content paths for `app/` and `components/`. |
 | **Map not rendering** | Basemap or local boundary request | Check browser requests to `basemaps.cartocdn.com` and confirm `public/data/admin-1.geojson` is available. |
 | **Unexpected map boundaries** | Basemap boundary layers remain visible | Verify `hideBasemapBoundaries` runs after map load and the local boundary overlay loads. See [Map Boundaries](frontend/map-disputed-boundaries.md). |
-| **Notifications not appearing** | Feature flag | Set `NEXT_PUBLIC_NOTIFICATIONS_ENABLED=enabled` in `.env.local` and restart the dev server. |
+| **Notifications not appearing** | Feature flag | Set `NEXT_PUBLIC_NOTIFICATIONS_ENABLED=enabled` in `.env` and restart the dev server. |
 | **Export button disabled** | User role | Only `admin` users can export. Update the `role` column in `public.profiles`. |
 | **Export fails with "Failed to archive export"** | Storage bucket | Create a **private** bucket named exactly `user-exports` in the Supabase dashboard. |
 | **Export fails with "relation 'public.user_exports' does not exist"** | Schema SQL not run | Run `documentation/backend/sql/user-exports-schema.sql` against the Supabase project. |

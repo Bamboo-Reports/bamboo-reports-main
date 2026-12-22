@@ -195,8 +195,9 @@ bamboo-reports-main/
 
 3. Copy the example environment file and fill in your values:
     ```bash
-    cp .env.example .env.local
+    cp .env.example .env
     ```
+    Use `.env` rather than `.env.local`: the Prisma CLI and the real-data tests read only `.env`.
 
 4. Start the development server:
     ```bash
@@ -221,6 +222,8 @@ bamboo-reports-main/
 
 ## Environment variables
 
+`.env.example` lists every app setting. The ETL reads its own file, `etl/.env`; see [ETL Pipeline](documentation/backend/etl-pipeline.md).
+
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `DATABASE_URL` | **Yes** | Pooled Neon PostgreSQL connection string that Prisma Client uses at runtime. |
@@ -238,6 +241,7 @@ bamboo-reports-main/
 | `NEXT_PUBLIC_ENABLE_ANALYTICS` | No | Set to `true` to send PostHog events during local development. |
 | `NEXT_PUBLIC_POSTHOG_DEBUG` | No | Set to `true` to turn on PostHog debug logging. |
 | `POSTHOG_HOST` | No | PostHog host for server-side events from API routes. Defaults to `https://us.i.posthog.com`. |
+| `LOG_LEVEL` / `NEXT_PUBLIC_LOG_LEVEL` | No | Lowest level to log: `debug`, `info`, `warn` or `error`. Defaults to `debug` in development and `info` elsewhere. The `NEXT_PUBLIC_` name takes precedence and also applies in the browser. |
 | `NEXT_PUBLIC_NOTIFICATIONS_ENABLED` | No | Set to `enabled` or `disabled`. |
 | `NEXT_PUBLIC_MAINTENANCE_MODE` | No | Set to `true` to show a maintenance page instead of the dashboard. |
 | `NEXT_PUBLIC_ENVIRONMENT_LABEL` | No | Environment tag shown in the UI: `DEV`, `PROD` or empty. |
