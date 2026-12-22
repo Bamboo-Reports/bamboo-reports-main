@@ -20,6 +20,8 @@ export const updatePasswordSchema = z
     path: ["confirmPassword"],
   })
 
+/** What the form holds before validation, where rememberMe may still be unset. */
+export type SignInInput = z.input<typeof signInSchema>
 export type SignInValues = z.infer<typeof signInSchema>
 export type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>
 export type UpdatePasswordValues = z.infer<typeof updatePasswordSchema>

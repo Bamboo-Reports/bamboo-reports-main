@@ -16,7 +16,7 @@ import { captureEvent, identifyUser } from "@/lib/analytics/client"
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events"
 import { getSupabaseBrowserClient, setSupabaseAuthStoragePreference } from "@/lib/supabase/client"
 import { returnPathFrom } from "@/lib/auth/return-to"
-import { signInSchema, type SignInValues } from "@/lib/validators/auth"
+import { signInSchema, type SignInInput, type SignInValues } from "@/lib/validators/auth"
 
 function SignInForm() {
   const router = useRouter()
@@ -28,7 +28,7 @@ function SignInForm() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<SignInValues>({
+  } = useForm<SignInInput, unknown, SignInValues>({
     resolver: zodResolver(signInSchema),
     defaultValues: {
       email: "",
