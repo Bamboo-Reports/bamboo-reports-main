@@ -6,6 +6,7 @@ import { createDefaultFilters } from "@/lib/dashboard/defaults"
 import { getFilteredData } from "@/lib/dashboard/filtering"
 import { buildCentersMapQuery, splitCentersMapRows, type CityMapRow, type StateMapRow } from "@/lib/dashboard/centers-map"
 import { countsTowardHeadcount } from "@/lib/dashboard/headcount"
+import { knownText } from "@/lib/utils/helpers"
 
 // Loads DATABASE_URL from .env (vitest does not do this automatically).
 loadEnv()
@@ -20,7 +21,9 @@ type Row = Record<string, unknown>
 function clientCityData(centers: Center[]) {
   const cityMap = new Map<string, { country: string; lat: number; lng: number; count: number; accounts: Set<string>; headcount: number }>()
   for (const c of centers) {
-    const { center_city: city, lat, lng } = c
+    const { lat, lng } = c
+    // Blank and "TBA" cities have only a stand-in point, so the map leaves them out.
+    const city = knownText(c.center_city)
     if (lat === null || lat === undefined || lng === null || lng === undefined || isNaN(lat) || isNaN(lng)) continue
     if (!city) continue
     const existing = cityMap.get(city)

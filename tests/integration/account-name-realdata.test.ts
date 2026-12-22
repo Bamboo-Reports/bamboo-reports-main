@@ -45,8 +45,10 @@ gated("account name picks against the real Neon warehouse (#308)", () => {
   }, 20_000)
 
   it("a pick saved with a line break still matches", async () => {
-    expect(await names({ accountGlobalLegalNameKeywords: inc("Skava\n(Acquired by Infosys Ltd.)") })).toEqual([
-      "Skava (Acquired by Infosys Ltd.)",
-    ])
+    // Any account with a bracketed note will do, so a rename in the data cannot break this.
+    const name = (await names({})).find((n) => n.includes(" ("))
+    expect(name).toBeDefined()
+    const pick = name!.replace(" (", "\n(")
+    expect(await names({ accountGlobalLegalNameKeywords: inc(pick) })).toEqual([name])
   })
 })
