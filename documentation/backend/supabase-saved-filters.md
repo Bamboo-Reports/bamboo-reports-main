@@ -87,7 +87,7 @@ interface Filters {
 
   // Prospects
   prospectDepartmentValues: FilterValue[];
-  prospectHeadTypeValues: FilterValue[];
+  prospectRoleValues: FilterValue[];
   prospectLevelValues: FilterValue[];
   prospectEngagedValues: FilterValue[];
   prospectCityValues: FilterValue[];
@@ -157,6 +157,7 @@ for each row execute function public.set_updated_at();
 Saved filters stay valid when a filter is removed from the product.
 
 - `withFilterDefaults` copies only keys that `Filters` still has, and `parseFilters` on the server reads only known keys, so a removed filter's key in an old payload is dropped on load.
+- A renamed filter is listed in `RENAMED_FILTER_KEYS` (`lib/dashboard/defaults.ts`), so old saved filters, past exports and shared links keep working. `prospectHeadTypeValues` became `prospectRoleValues` this way.
 - Older payloads may still carry `accountSourceValues`, `accountTypeValues`, `accountDataCoverageValues` and `centerCountryValues` (filters that were removed). They are ignored: no migration is needed, and they do not count as active filters or affect results.
 
 ---

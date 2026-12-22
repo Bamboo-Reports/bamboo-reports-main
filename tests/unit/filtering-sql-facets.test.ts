@@ -23,7 +23,7 @@ const FACETS: Spec[] = [
   { key: "centerStatusValues", entity: "centers", column: "center_status" },
   { key: "functionNameValues", entity: "functions", column: "function_name" },
   { key: "prospectDepartmentValues", entity: "prospects", column: "prospect_department" },
-  { key: "prospectHeadTypeValues", entity: "prospects", column: "prospect_role" },
+  { key: "prospectRoleValues", entity: "prospects", column: "prospect_role" },
   { key: "prospectLevelValues", entity: "prospects", column: "prospect_level" },
   { key: "prospectCityValues", entity: "prospects", column: "prospect_city" },
 ]

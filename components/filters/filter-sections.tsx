@@ -284,7 +284,7 @@ export function ProspectFiltersSection(props: ProspectFilterSectionProps) {
           trackingKey="prospectTitleKeywords"
         />
       </FilterRow>
-      <ValuesRow {...props} filterKey="prospectHeadTypeValues" label="Role" />
+      <ValuesRow {...props} filterKey="prospectRoleValues" label="Role" />
       <ValuesRow {...props} filterKey="prospectLevelValues" label="Level" />
       <ValuesRow {...props} filterKey="prospectDepartmentValues" label="Department" />
       <ValuesRow {...props} filterKey="prospectCityValues" label="City" />

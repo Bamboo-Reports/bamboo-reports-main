@@ -85,14 +85,14 @@ export function buildSearchIndex(
   const prospectEntries = prospects.map((p) => {
     const fullName = p.prospect_full_name ?? `${p.prospect_first_name ?? ""} ${p.prospect_last_name ?? ""}`.trim()
     const title = p.prospect_title ?? ""
-    const headType = p.prospect_role ?? ""
+    const prospectRole = p.prospect_role ?? ""
     const account = p.account_global_legal_name
     const center = p.center_name ?? ""
     const email = p.prospect_email ?? ""
     const uniqueKey = p.ps_unique_key ?? ""
 
     return {
-      searchText: searchKey([fullName, title, headType, account, center, email, uniqueKey].join(" ")),
+      searchText: searchKey([fullName, title, prospectRole, account, center, email, uniqueKey].join(" ")),
       result: {
         type: "prospect" as const,
         id: uniqueKey || `${account}::${fullName}`,

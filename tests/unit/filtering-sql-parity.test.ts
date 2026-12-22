@@ -339,7 +339,7 @@ describe("filtering-sql parity fuzz (seeded)", () => {
     set("functionNameValues", maybeValues(POOLS.fn))
     set("techSoftwareInUseKeywords", maybeValues(POOLS.software, 0.2))
     set("prospectDepartmentValues", maybeValues(POOLS.dept))
-    set("prospectHeadTypeValues", maybeValues(POOLS.head))
+    set("prospectRoleValues", maybeValues(POOLS.head))
     set("prospectLevelValues", maybeValues(POOLS.level))
     set("prospectCityValues", maybeValues(POOLS.prospectCity))
     set("prospectTitleKeywords", maybeValues(POOLS.titleKw, 0.2))

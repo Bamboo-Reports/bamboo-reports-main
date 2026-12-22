@@ -4,6 +4,7 @@ import {
   DEFAULT_REVENUE_RANGE,
   DEFAULT_YEARS_IN_INDIA_RANGE,
   DEFAULT_CENTER_INC_YEAR_RANGE,
+  renameLegacyFilterKeys,
 } from "@/lib/dashboard/defaults"
 
 // Every FilterValue[] field on Filters.
@@ -13,7 +14,7 @@ const VALUE_ARRAY_KEYS = [
   "accountCenterEmployeesRangeValues", "accountGlobalLegalNameKeywords", "accountNameValues", "accountListValues",
   "centerTypeValues", "centerFocusValues", "centerCityValues", "centerStateValues", "centerEmployeesRangeValues",
   "centerStatusValues",
-  "functionNameValues", "techSoftwareInUseKeywords", "prospectDepartmentValues", "prospectHeadTypeValues",
+  "functionNameValues", "techSoftwareInUseKeywords", "prospectDepartmentValues", "prospectRoleValues",
   "prospectLevelValues", "prospectEngagedValues", "prospectCityValues", "prospectTitleKeywords",
 ] as const
 
@@ -68,7 +69,7 @@ function coerceRange(input: unknown, fallback: [number, number]): [number, numbe
  * lists past the size caps above are cut off.
  */
 export function parseFilters(input: unknown): Filters {
-  const src = input && typeof input === "object" ? (input as Record<string, unknown>) : {}
+  const src = input && typeof input === "object" ? renameLegacyFilterKeys(input as Record<string, unknown>) : {}
   const overrides: Partial<Filters> = {}
   for (const key of VALUE_ARRAY_KEYS) {
     const limits = KEYWORD_KEYS.has(key)

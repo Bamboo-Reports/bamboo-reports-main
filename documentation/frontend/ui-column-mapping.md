@@ -111,7 +111,7 @@ This section has no "More" divider.
 | UI Label | Filter State Key | Database Column | Table | Filter Type | Notes |
 |----------|-----------------|-----------------|-------|-------------|-------|
 | Job Title | `prospectTitleKeywords` | `prospect_title` | `prospects` | Keyword | |
-| Role | `prospectHeadTypeValues` | `prospect_role` | `prospects` | Multi-select | Values such as "GCC Head", "HR Head" |
+| Role | `prospectRoleValues` | `prospect_role` | `prospects` | Multi-select | Values such as "GCC Head", "HR Head" |
 | Seniority Level | `prospectLevelValues` | `prospect_level` | `prospects` | Multi-select | |
 | Department | `prospectDepartmentValues` | `prospect_department` | `prospects` | Multi-select | |
 | City | `prospectCityValues` | `prospect_city` | `prospects` | Multi-select | |

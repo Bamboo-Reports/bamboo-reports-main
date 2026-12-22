@@ -168,7 +168,7 @@ const LIST_FILTER_KEYS = [
   "functionNameValues",
   "techSoftwareInUseKeywords",
   "prospectDepartmentValues",
-  "prospectHeadTypeValues",
+  "prospectRoleValues",
   "prospectLevelValues",
   "prospectEngagedValues",
   "prospectCityValues",
