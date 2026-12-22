@@ -61,6 +61,8 @@ venv/
 # ETL
 /etl/.venv/
 /etl/__pycache__/
+# Change reports from cleanup.sh --report (may hold sheet data)
+/etl/*.csv
 
 # Misc
 .eslintcache

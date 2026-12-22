@@ -38,7 +38,7 @@ A comprehensive breakdown of every technology used in the Bamboo Reports project
 | **Database** | Neon PostgreSQL (data warehouse), Supabase PostgreSQL (auth/user data) |
 | **Authentication** | Supabase Auth |
 | **Analytics** | PostHog, Vercel Analytics, Vercel Speed Insights |
-| **Export** | ExcelJS (Excel workbooks), jsPDF + jspdf-autotable (summary report PDF) |
+| **Export** | ExcelJS (Excel workbooks), jsPDF (summary report PDF) |
 | **Caching** | In-memory L1 + Upstash Redis L2 response cache |
 | **Deployment** | Vercel |
 
@@ -91,7 +91,7 @@ Technologies responsible for how the application looks and feels.
 | **What it is** | A utility-first CSS framework |
 | **Version** | 3.4.17 |
 | **Why we use it** | Enables rapid UI development with consistent spacing, colors, and responsive design. Eliminates CSS naming conflicts and dead code through tree-shaking |
-| **Key features used** | Custom theme with HSL color variables, dark mode (class-based), custom animations (accordion, fade-in, slide-in, shimmer, pulse), responsive breakpoints |
+| **Key features used** | Custom theme with HSL color variables, dark mode (class-based), custom animations (fade-in, slide-in, shimmer, pulse), responsive breakpoints |
 | **Fonts** | DM Sans (with system fallbacks) |
 | **Plugins** | `tailwindcss-animate` for animation utilities |
 | **Package** | `tailwindcss`, `tailwind-merge`, `tailwindcss-animate`, `autoprefixer`, `postcss` |
@@ -102,8 +102,8 @@ Technologies responsible for how the application looks and feels.
 |---|---|
 | **What it is** | A collection of accessible, unstyled UI components (Radix UI) with pre-built styled variants (shadcn/ui) |
 | **Why we use it** | Provides production-ready, accessible (WCAG-compliant) components without vendor lock-in. Components are copied into the project and fully customizable |
-| **Components used** | Accordion, AlertDialog, Checkbox, ContextMenu, Dialog, DropdownMenu, Label, Popover, Slider, Slot, Tabs |
-| **Package** | `@radix-ui/react-*` (11 packages: `accordion`, `alert-dialog`, `checkbox`, `context-menu`, `dialog`, `dropdown-menu`, `label`, `popover`, `slider`, `slot`, `tabs`) |
+| **Components used** | AlertDialog, Checkbox, ContextMenu, Dialog, DropdownMenu, Label, Popover, Select, Slider, Slot, Tabs, Tooltip |
+| **Package** | `@radix-ui/react-*` (12 packages: `alert-dialog`, `checkbox`, `context-menu`, `dialog`, `dropdown-menu`, `label`, `popover`, `select`, `slider`, `slot`, `tabs`, `tooltip`) |
 
 ### Remix Icon
 
@@ -262,15 +262,15 @@ Technologies for generating downloadable reports.
 | **Used for** | Exporting filtered dashboard data (Accounts, Centers, Prospects) into multi-sheet Excel workbooks, archived to Supabase Storage and logged in `public.user_exports` |
 | **Package** | `exceljs` |
 
-### jsPDF + jspdf-autotable
+### jsPDF
 
 | | |
 |---|---|
-| **What it is** | A client-side PDF generator and its table plugin |
-| **Version** | jsPDF 3.0.x, jspdf-autotable 5.0.x |
-| **Why we use it** | Renders the dashboard summary report (cover metrics, applied filters, breakdown charts) to an A4 PDF in the browser. Both are imported lazily so they stay out of the main bundle |
+| **What it is** | A client-side PDF generator |
+| **Version** | 4.2.x |
+| **Why we use it** | Renders the dashboard summary report (cover metrics, applied filters, breakdown charts) to an A4 PDF in the browser. It is imported lazily so it stays out of the main bundle |
 | **Used for** | `lib/reports/summary-report-pdf.ts`, fed by the model in `lib/reports/summary-report.ts` |
-| **Package** | `jspdf`, `jspdf-autotable` |
+| **Package** | `jspdf` |
 
 ---
 
@@ -404,7 +404,7 @@ Third-party services the application communicates with at runtime.
 A summary of key technology choices and the reasoning behind them.
 
 ### Why Route Handlers for warehouse reads, Server Actions for the rest?
-Warehouse reads go through explicit Route Handlers (`app/api/**`) because they need bearer-token auth, per-user rate limiting and a shared response cache, and because every one of them must be reviewable as a data-exposure surface (#249). Financial data (`/api/financials`) is a Route Handler for the same reason. Only notifications (`app/actions/notifications.ts`) and system diagnostics (`app/actions/system.ts`) stay on Server Actions, which keep that code co-located with the UI.
+Warehouse reads go through explicit Route Handlers (`app/api/**`) because they need bearer-token auth, per-user rate limiting and a shared response cache, and because every one of them must be reviewable as a data-exposure surface (#249). Financial data (`/api/financials`) is a Route Handler for the same reason. Only notifications (`app/actions/notifications.ts`) stay on Server Actions, which keep that code co-located with the UI.
 
 ### Why Prisma with some raw SQL?
 Prisma provides a typed server-side client for straightforward warehouse reads while preserving parameterized raw SQL for joins, aggregations, and tables that do not expose stable Prisma identifiers. This keeps the common data path typed without forcing analytical queries into awkward ORM shapes.

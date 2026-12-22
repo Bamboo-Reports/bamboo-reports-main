@@ -239,13 +239,9 @@ Interaction + mocked dependency check (`tests/unit/summary-cards.test.tsx`):
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest"
 import { render, fireEvent, cleanup } from "@testing-library/react"
 import { SummaryCards } from "@/components/dashboard/summary-cards"
-import * as dashboardAccess from "@/lib/config/dashboard-access"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import { toast } from "sonner"
 
-vi.mock("@/lib/config/dashboard-access", () => ({
-  isSectionEnabled: vi.fn(),
-  getSectionUnavailableMessage: vi.fn(),
-}))
 vi.mock("sonner", () => ({ toast: { info: vi.fn() } }))
 
 beforeEach(() => {
@@ -258,9 +254,8 @@ beforeEach(() => {
 afterEach(() => cleanup())
 
 it("handles click events on enabled sections", () => {
-  vi.mocked(dashboardAccess.isSectionEnabled).mockReturnValue(true)
   const onSelect = vi.fn()
-  const { getByText } = render(<SummaryCards /* props */ onSelect={onSelect} />)
+  const { getByText } = render(<SummaryCards /* props */ onSelect={onSelect} />, { wrapper: TooltipProvider })
   const card = getByText("Accounts").closest(".rounded-xl")
   if (card) fireEvent.click(card)
   expect(onSelect).toHaveBeenCalledWith("accounts")
