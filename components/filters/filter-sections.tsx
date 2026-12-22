@@ -1,5 +1,5 @@
 import React from "react"
-import { EnhancedMultiSelect } from "@/components/enhanced-multi-select"
+import { EnhancedMultiSelect } from "@/components/filters/enhanced-multi-select"
 import { AccountAutocomplete } from "@/components/filters/account-autocomplete"
 import { TitleKeywordInput } from "@/components/filters/title-keyword-input"
 import { AccountListPicker } from "@/components/filters/account-list-picker"

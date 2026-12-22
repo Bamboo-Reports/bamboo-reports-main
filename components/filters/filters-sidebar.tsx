@@ -15,7 +15,7 @@ import {
   RiSideBarFill,
   RiSideBarLine,
 } from "@remixicon/react"
-import { SavedFiltersManager } from '@/components/saved-filters-manager'
+import { SavedFiltersManager } from '@/components/filters/saved-filters-manager'
 import { AccountListsIcon } from '@/components/filters/account-lists-icon'
 import {
   AccountFiltersSection,
