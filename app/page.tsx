@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
-import { ExportDialog } from "@/components/export/export-dialog"
+import { ExportDialog } from "@/components/exports/export-dialog"
 import { ExportsDialog } from "@/components/exports/exports-dialog"
 import { HistoryDialog } from "@/components/history/history-dialog"
 import { FiltersSidebar } from "@/components/filters/filters-sidebar"

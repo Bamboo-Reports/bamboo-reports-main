@@ -1,5 +1,5 @@
 import React from "react"
-import { EnhancedMultiSelect } from "@/components/enhanced-multi-select"
+import { EnhancedMultiSelect } from "@/components/filters/enhanced-multi-select"
 import { AccountAutocomplete } from "@/components/filters/account-autocomplete"
 import { TitleKeywordInput } from "@/components/filters/title-keyword-input"
 import { AccountListPicker } from "@/components/filters/account-list-picker"
@@ -284,7 +284,7 @@ export function ProspectFiltersSection(props: ProspectFilterSectionProps) {
           trackingKey="prospectTitleKeywords"
         />
       </FilterRow>
-      <ValuesRow {...props} filterKey="prospectHeadTypeValues" label="Role" />
+      <ValuesRow {...props} filterKey="prospectRoleValues" label="Role" />
       <ValuesRow {...props} filterKey="prospectLevelValues" label="Level" />
       <ValuesRow {...props} filterKey="prospectDepartmentValues" label="Department" />
       <ValuesRow {...props} filterKey="prospectCityValues" label="City" />

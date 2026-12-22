@@ -168,7 +168,7 @@ const LIST_FILTER_KEYS = [
   "functionNameValues",
   "techSoftwareInUseKeywords",
   "prospectDepartmentValues",
-  "prospectHeadTypeValues",
+  "prospectRoleValues",
   "prospectLevelValues",
   "prospectEngagedValues",
   "prospectCityValues",
@@ -363,7 +363,7 @@ export function buildReportChart(
   // into the report's own Others so the chart never lists Others twice.
   let incomingOthers = 0
 
-  data.forEach((item, index) => {
+  data.forEach((item) => {
     const value = typeof item.value === "number" ? item.value : 0
     if (value <= 0) return
     const share = total > 0 ? (value / total) * 100 : 0

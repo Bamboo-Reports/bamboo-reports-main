@@ -281,7 +281,7 @@ export const FILTER_SECTIONS: FilterSectionConfig[] = [
         description: "Keyword search for prospect job titles",
       },
       {
-        key: "prospectHeadTypeValues",
+        key: "prospectRoleValues",
         label: "Role",
         type: "multi-select",
         column: "prospect_role",

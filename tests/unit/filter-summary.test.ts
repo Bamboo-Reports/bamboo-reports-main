@@ -28,6 +28,15 @@ describe("withFilterDefaults", () => {
     expect(result.accountHqRevenueRange).toEqual([100, 500])
   })
 
+  it("reads the role filter from filters saved under its old name", () => {
+    const old = { prospectHeadTypeValues: [fv("HR Head")] } as unknown as Partial<Filters>
+    expect(withFilterDefaults(old)).toEqual(createDefaultFilters({ prospectRoleValues: [fv("HR Head")] }))
+    expect(countActiveFilters(withFilterDefaults(old))).toBe(1)
+    // The input is left alone, and the current name wins when both are present.
+    expect(old).toEqual({ prospectHeadTypeValues: [fv("HR Head")] })
+    expect(withFilterDefaults({ ...old, prospectRoleValues: [fv("IT Head")] }).prospectRoleValues).toEqual([fv("IT Head")])
+  })
+
   it("drops keys for filters that no longer exist, as old saved filters may carry them", () => {
     const merged = withFilterDefaults({
       accountHqCountryValues: [fv("India")],

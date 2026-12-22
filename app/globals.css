@@ -3,10 +3,6 @@
 @tailwind utilities;
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
   /* Prevent layout shift when scrollbar appears/disappears */
   .scrollbar-gutter-stable {
     scrollbar-gutter: stable;
@@ -181,8 +177,6 @@
   ::-webkit-scrollbar-thumb:hover {
     background: hsl(var(--muted-foreground) / 0.4);
   }
-
-  /* Glassmorphism Dialog Styles */
 }
 
 /* Reduced motion means gentler, not none: fades and color changes stay,
@@ -211,11 +205,8 @@
     animation-name: contentFadeIn;
   }
 
-  .animate-accordion-down,
-  .animate-accordion-up,
   .animate-shimmer,
-  .animate-chart-wave,
-  .skeleton-loading {
+  .animate-chart-wave {
     animation: none !important;
   }
 }
@@ -255,32 +246,6 @@
                 box-shadow 0.15s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Table row hover */
-  .table-row-hover {
-    transition: background-color 0.1s ease;
-  }
-
-  /* Smooth skeleton loading */
-  @keyframes skeleton-shimmer {
-    0% {
-      background-position: -200% 0;
-    }
-    100% {
-      background-position: 200% 0;
-    }
-  }
-
-  .skeleton-loading {
-    background: linear-gradient(
-      90deg,
-      hsl(var(--muted) / 0.5) 0%,
-      hsl(var(--muted) / 0.8) 50%,
-      hsl(var(--muted) / 0.5) 100%
-    );
-    background-size: 200% 100%;
-    animation: skeleton-shimmer 1.5s ease-in-out infinite;
-  }
-
   /* Plain fade for tab and view switches (chart / data / map) */
   @keyframes contentFadeIn {
     from {
@@ -302,14 +267,6 @@
     transform: translate(0);
   }
 
-}
-
-/* Component-specific enhancements */
-@layer components {
-  /* Enhanced table row */
-  .row-enhanced {
-    @apply table-row-hover;
-  }
 }
 
 /* Product tour (driver.js): the same floating card as menus and toasts.

@@ -1,5 +1,5 @@
 import type { Filters, FilterValue } from "@/lib/types"
-import { createDefaultFilters } from "@/lib/dashboard/defaults"
+import { createDefaultFilters, renameLegacyFilterKeys } from "@/lib/dashboard/defaults"
 
 /**
  * The dashboard's filters and view, kept in the address bar so a refresh, the
@@ -131,7 +131,7 @@ function sanitizeFilters(raw: unknown): Partial<Filters> | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null
   const template = createDefaultFilters()
   const out: Record<string, unknown> = {}
-  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+  for (const [key, value] of Object.entries(renameLegacyFilterKeys(raw as Record<string, unknown>))) {
     // Own keys only: "constructor" or "__proto__" in a crafted link must not pass as a filter.
     if (!Object.hasOwn(template, key)) continue
     const expected = template[key as keyof Filters]

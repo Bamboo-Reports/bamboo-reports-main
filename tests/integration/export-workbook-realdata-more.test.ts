@@ -45,12 +45,12 @@ const SCENARIOS: Array<{ label: string; overrides: Partial<Filters> }> = [
     },
   },
   {
-    label: "all + primary category Hi-Tech/BFSI - center city Bengaluru + head type IT Head",
+    label: "all + primary category Hi-Tech/BFSI - center city Bengaluru + role IT Head",
     overrides: {
       accountVisibilityMode: "all",
       accountPrimaryCategoryValues: inc("Hi-Tech", "BFSI"),
       centerCityValues: exc("Bengaluru"),
-      prospectHeadTypeValues: inc("IT Head"),
+      prospectRoleValues: inc("IT Head"),
     },
   },
   {
@@ -105,12 +105,12 @@ const SCENARIOS: Array<{ label: string; overrides: Partial<Filters> }> = [
     },
   },
   {
-    label: "all + source + hq employee excludes + software microsoft + head type excludes",
+    label: "all + source + hq employee excludes + software microsoft + role excludes",
     overrides: {
       accountVisibilityMode: "all",
       accountHqEmployeeRangeValues: exc("<50", "51 - 100"),
       techSoftwareInUseKeywords: inc("microsoft"),
-      prospectHeadTypeValues: exc("Others"),
+      prospectRoleValues: exc("Others"),
     },
   },
 ]

@@ -51,7 +51,7 @@ tests/
   api/          API route handlers (app/api/**/route.ts)
   fixtures/     Shared fixture builders, no assertions here
   integration/  Multiple internal modules composed together; includes the
-                *-realdata.test.ts suites gated on DATABASE_URL (section 6)
+                *-realdata.test.ts suites gated on RUN_REALDATA_TESTS and DATABASE_URL (section 6)
   stubs/        Module stand-ins wired via resolve.alias (server-only)
   unit/         Single function/module/component in isolation
 ```
@@ -239,13 +239,9 @@ Interaction + mocked dependency check (`tests/unit/summary-cards.test.tsx`):
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest"
 import { render, fireEvent, cleanup } from "@testing-library/react"
 import { SummaryCards } from "@/components/dashboard/summary-cards"
-import * as dashboardAccess from "@/lib/config/dashboard-access"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import { toast } from "sonner"
 
-vi.mock("@/lib/config/dashboard-access", () => ({
-  isSectionEnabled: vi.fn(),
-  getSectionUnavailableMessage: vi.fn(),
-}))
 vi.mock("sonner", () => ({ toast: { info: vi.fn() } }))
 
 beforeEach(() => {
@@ -258,9 +254,8 @@ beforeEach(() => {
 afterEach(() => cleanup())
 
 it("handles click events on enabled sections", () => {
-  vi.mocked(dashboardAccess.isSectionEnabled).mockReturnValue(true)
   const onSelect = vi.fn()
-  const { getByText } = render(<SummaryCards /* props */ onSelect={onSelect} />)
+  const { getByText } = render(<SummaryCards /* props */ onSelect={onSelect} />, { wrapper: TooltipProvider })
   const card = getByText("Accounts").closest(".rounded-xl")
   if (card) fireEvent.click(card)
   expect(onSelect).toHaveBeenCalledWith("accounts")
@@ -282,7 +277,7 @@ Notes on the pattern actually used in this repo:
 | Run a single file | `npx vitest run tests/unit/filter-helpers.test.ts` |
 | Run tests matching a name | `npx vitest run -t "handles empty unread count result"` |
 | Coverage (ad hoc, not wired to a script) | `npx vitest run --coverage` |
-| Real-data suites (see section 6) | Set `DATABASE_URL` in `.env`, then run normally, e.g. `npx vitest run tests/integration/filtering-sql-realdata.test.ts` |
+| Real-data suites (see section 6) | Set `DATABASE_URL` in `.env`, then `npm run test:realdata`, or one file: `RUN_REALDATA_TESTS=1 npx vitest run tests/integration/filtering-sql-realdata.test.ts` |
 
 `npm run test` must pass before opening a PR (also stated in `documentation/developer-workflow.md`).
 
@@ -299,19 +294,19 @@ Two categories exist specifically to prove the SQL filter builders (`lib/dashboa
 
 Pattern: `newDb()` from `pg-mem`, `db.adapters.createPg()` for a `Pool`, create tables and insert fixtures with plain SQL, then execute the builder output. No mocking, no network, runs in the normal `npm run test` pass.
 
-### Real-data suites (gated on `DATABASE_URL`)
+### Real-data suites (gated on `RUN_REALDATA_TESTS` and `DATABASE_URL`)
 
-`tests/integration/*-realdata*.test.ts` run the same parity checks against the live Neon warehouse. Gating is a describe-level switch, not an env flag:
+`tests/integration/*-realdata*.test.ts` run the same parity checks against the live Neon warehouse. They run only when `RUN_REALDATA_TESTS=1` and `DATABASE_URL` are both set:
 
 ```ts
 loadEnv() // dotenv: vitest does not read .env automatically
 const DATABASE_URL = process.env.DATABASE_URL
-const gated = DATABASE_URL ? describe : describe.skip
+const gated = DATABASE_URL && process.env.RUN_REALDATA_TESTS === "1" ? describe : describe.skip
 
 gated("filtering-sql parity against the real Neon warehouse", () => { ... })
 ```
 
-With no `DATABASE_URL` in `.env` (or the environment) the whole file reports as skipped; with one set, `npm run test` includes them automatically. There is no separate script or `--` flag. Current files: `filtering-sql-realdata.test.ts`, `filtering-sql-thorough.test.ts`, `export-workbook-realdata.test.ts` (full xlsx build via `buildServerExport` with per-sheet row-count parity), `export-workbook-realdata-more.test.ts`, `export-filters-realdata.test.ts`, `centers-map-realdata.test.ts`. They read the warehouse only (selects), derive scenario values (most common country, industry, etc.) from live data, and compare SQL results against the client engine over the same rows. Expect them to be slower; run one file at a time while iterating.
+Otherwise the whole file reports as skipped, so `npm run test` never touches the warehouse. `npm run test:realdata` sets the flag. `REPORT_OUT` optionally names a file for the report from `filtering-sql-thorough.test.ts`. Current files: `filtering-sql-realdata.test.ts`, `filtering-sql-thorough.test.ts`, `export-workbook-realdata.test.ts` (full xlsx build via `buildServerExport` with per-sheet row-count parity), `export-workbook-realdata-more.test.ts`, `export-filters-realdata.test.ts`, `centers-map-realdata.test.ts`. They read the warehouse only (selects), derive scenario values (most common country, industry, etc.) from live data, and compare SQL results against the client engine over the same rows. Expect them to be slower; run one file at a time while iterating.
 
 ## 7. Naming and Organization Conventions
 

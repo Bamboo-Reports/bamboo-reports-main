@@ -21,14 +21,6 @@ export interface AliasMatch {
   value: string
 }
 
-export const ALIAS_FIELD_LABELS: Record<AliasField, string> = {
-  abbreviated_name: "Abbreviation",
-  brand_name: "Brand name",
-  short_legal_name: "Short name",
-  currently_known_as: "Currently known as",
-  flagship_products: "Flagship product",
-}
-
 export function buildAliasMap(aliases: Alias[]): Map<string, Alias[]> {
   const map = new Map<string, Alias[]>()
   for (const alias of aliases) {

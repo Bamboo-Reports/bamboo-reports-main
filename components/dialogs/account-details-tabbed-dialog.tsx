@@ -34,7 +34,7 @@ import { useRecordHistory } from "@/contexts/record-history-context"
 import { accountHistoryItem } from "@/lib/dashboard/record-history"
 import { captureEvent } from "@/lib/analytics/client"
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events"
-import { cn, ensureAbsoluteUrl } from "@/lib/utils"
+import { ensureAbsoluteUrl } from "@/lib/utils"
 import { knownText } from "@/lib/utils/helpers"
 import {
   FactGroup,
@@ -121,7 +121,7 @@ export function AccountDetailsDialog({
   const [centerPagination, setCenterPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: PAGE_SIZE })
 
   const [prospectQuery, setProspectQuery] = useState("")
-  const [prospectHeadTypeFilter, setProspectHeadTypeFilter] = useState<Set<string>>(new Set())
+  const [prospectRoleFilter, setProspectRoleFilter] = useState<Set<string>>(new Set())
   const [prospectDeptFilter, setProspectDeptFilter] = useState<Set<string>>(new Set())
   const [prospectLevelFilter, setProspectLevelFilter] = useState<Set<string>>(new Set())
   const [prospectSorting, setProspectSorting] = useState<SortingState>([{ id: "name", desc: false }])
@@ -179,25 +179,25 @@ export function AccountDetailsDialog({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [accountCenters, centerQuery, centerTypeFilter, centerHeadcountFilter, centerStatusFilter])
 
-  // Prospect filters cascade the same way (head type, department, level).
-  const prospectMatches = (p: Prospect, skip: "head" | "dept" | "level" | null) =>
-    (skip === "head" || prospectHeadTypeFilter.size === 0 || prospectHeadTypeFilter.has((p.prospect_role ?? "").trim())) &&
+  // Prospect filters cascade the same way (role, department, level).
+  const prospectMatches = (p: Prospect, skip: "role" | "dept" | "level" | null) =>
+    (skip === "role" || prospectRoleFilter.size === 0 || prospectRoleFilter.has((p.prospect_role ?? "").trim())) &&
     (skip === "dept" || prospectDeptFilter.size === 0 || prospectDeptFilter.has((p.prospect_department ?? "").trim())) &&
     (skip === "level" || prospectLevelFilter.size === 0 || prospectLevelFilter.has((p.prospect_level ?? "").trim()))
-  const prospectHeadTypeOptions = useMemo(
-    () => sortByCount(accountProspects.filter((p) => prospectMatches(p, "head")).map((p) => (p.prospect_role ?? "").trim())),
+  const prospectRoleOptions = useMemo(
+    () => sortByCount(accountProspects.filter((p) => prospectMatches(p, "role")).map((p) => (p.prospect_role ?? "").trim())),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [accountProspects, prospectDeptFilter, prospectLevelFilter]
   )
   const prospectDeptOptions = useMemo(
     () => sortByCount(accountProspects.filter((p) => prospectMatches(p, "dept")).map((p) => (p.prospect_department ?? "").trim())),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [accountProspects, prospectHeadTypeFilter, prospectLevelFilter]
+    [accountProspects, prospectRoleFilter, prospectLevelFilter]
   )
   const prospectLevelOptions = useMemo(
     () => sortByCount(accountProspects.filter((p) => prospectMatches(p, "level")).map((p) => (p.prospect_level ?? "").trim())),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [accountProspects, prospectHeadTypeFilter, prospectDeptFilter]
+    [accountProspects, prospectRoleFilter, prospectDeptFilter]
   )
   const filteredProspects = useMemo(() => {
     const q = prospectQuery.trim().toLowerCase()
@@ -209,11 +209,11 @@ export function AccountDetailsDialog({
     )
     return rows
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [accountProspects, prospectQuery, prospectHeadTypeFilter, prospectDeptFilter, prospectLevelFilter])
+  }, [accountProspects, prospectQuery, prospectRoleFilter, prospectDeptFilter, prospectLevelFilter])
 
   // A new search or filter starts from page 1 again.
   useEffect(() => setCenterPagination((p) => ({ ...p, pageIndex: 0 })), [centerQuery, centerTypeFilter, centerHeadcountFilter, centerStatusFilter])
-  useEffect(() => setProspectPagination((p) => ({ ...p, pageIndex: 0 })), [prospectQuery, prospectHeadTypeFilter, prospectDeptFilter, prospectLevelFilter])
+  useEffect(() => setProspectPagination((p) => ({ ...p, pageIndex: 0 })), [prospectQuery, prospectRoleFilter, prospectDeptFilter, prospectLevelFilter])
 
   // The dashboard's TanStack setup, sorting and paging in the browser. No row
   // selection: ticks here would mix with the dashboard's own selection.
@@ -322,7 +322,7 @@ export function AccountDetailsDialog({
     setCenterStatusFilter(new Set())
     setCenterSorting([{ id: "name", desc: false }])
     setProspectQuery("")
-    setProspectHeadTypeFilter(new Set())
+    setProspectRoleFilter(new Set())
     setProspectDeptFilter(new Set())
     setProspectLevelFilter(new Set())
     setProspectSorting([{ id: "name", desc: false }])
@@ -669,7 +669,7 @@ export function AccountDetailsDialog({
                   </label>
                   <FilterMenu label="Department" options={prospectDeptOptions} selected={prospectDeptFilter} {...filterHandlers("prospect_department", setProspectDeptFilter)} />
                   <FilterMenu label="Level" options={prospectLevelOptions} selected={prospectLevelFilter} {...filterHandlers("prospect_level", setProspectLevelFilter)} />
-                  <FilterMenu label="Head type" options={prospectHeadTypeOptions} selected={prospectHeadTypeFilter} {...filterHandlers("prospect_head_type", setProspectHeadTypeFilter)} />
+                  <FilterMenu label="Role" options={prospectRoleOptions} selected={prospectRoleFilter} {...filterHandlers("prospect_role", setProspectRoleFilter)} />
                   <span className="ml-auto text-xs tabular-nums text-muted-foreground">
                     {filteredProspects.length === accountProspects.length ? (
                       `${accountProspects.length.toLocaleString("en-US")} prospects`

@@ -14,39 +14,6 @@ export const formatRevenueInMillions = (value: number): string => {
   return `${value.toLocaleString()}M`
 }
 
-/**
- * Get paginated data
- */
-export const getPaginatedData = <T,>(data: T[], page: number, itemsPerPage: number): T[] => {
-  const startIndex = (page - 1) * itemsPerPage
-  const endIndex = startIndex + itemsPerPage
-  return data.slice(startIndex, endIndex)
-}
-
-/**
- * Get total pages for pagination
- */
-export const getTotalPages = (totalItems: number, itemsPerPage: number) => {
-  if (itemsPerPage <= 0) return 1
-  return Math.ceil(totalItems / itemsPerPage)
-}
-
-/**
- * Get page info for pagination display
- */
-export const getPageInfo = (currentPage: number, totalItems: number, itemsPerPage: number) => {
-  const startItem = (currentPage - 1) * itemsPerPage + 1
-  const endItem = Math.min(currentPage * itemsPerPage, totalItems)
-  return { startItem, endItem, totalItems }
-}
-
-/**
- * Copy text to clipboard
- */
-export const copyToClipboard = (text: string) => {
-  navigator.clipboard.writeText(text)
-}
-
 /** A trimmed value, or null when it is blank or the "TBA" placeholder. */
 export const knownText = (value: string | null | undefined): string | null => {
   const trimmed = value?.trim()

@@ -180,10 +180,6 @@ TYPE_MAPPING = {
 # ── Derived lookups from TABLE_DEFS ──────────────────────────────────────────
 
 
-def _lookup(key: str) -> Dict[str, Any]:
-    return {name: defn[key] for name, defn in TABLE_DEFS.items() if defn.get(key)}
-
-
 WORKSHEET_MAP = {name: defn["worksheet"] for name, defn in TABLE_DEFS.items()}
 TABLE_PRIMARY_ID_COLUMNS = {name: defn["primary_id"] for name, defn in TABLE_DEFS.items() if defn["primary_id"]}
 TABLE_SECONDARY_ID_COLUMNS = {name: defn["secondary_id"] for name, defn in TABLE_DEFS.items() if defn["secondary_id"]}

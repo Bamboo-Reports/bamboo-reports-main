@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { HeadTypeBadge } from "@/components/ui/head-type-badge"
+import { ProspectRoleBadge } from "@/components/ui/prospect-role-badge"
 import { functionalUpdate, useTable, type PaginationState, type SortingState, type Updater } from "@tanstack/react-table"
 import {
   Dialog,
@@ -77,7 +77,7 @@ export function ProspectDetailsDialog({
   const bodyRef = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState<Prospect | null>(prospect)
   const [contactQuery, setContactQuery] = useState("")
-  const [headTypeFilter, setHeadTypeFilter] = useState<Set<string>>(new Set())
+  const [roleFilter, setRoleFilter] = useState<Set<string>>(new Set())
   const [deptFilter, setDeptFilter] = useState<Set<string>>(new Set())
   const [levelFilter, setLevelFilter] = useState<Set<string>>(new Set())
   const [sorting, setSorting] = useState<SortingState>([{ id: "name", desc: false }])
@@ -86,7 +86,7 @@ export function ProspectDetailsDialog({
 
   const resetContacts = useCallback(() => {
     setContactQuery("")
-    setHeadTypeFilter(new Set())
+    setRoleFilter(new Set())
     setDeptFilter(new Set())
     setLevelFilter(new Set())
     setPagination((prev) => ({ ...prev, pageIndex: 0 }))
@@ -133,24 +133,24 @@ export function ProspectDetailsDialog({
   )
 
   // Cascading filters: each list shows the values left once the other two filters apply.
-  const matches = (c: Prospect, skip: "head" | "dept" | "level" | null) =>
-    (skip === "head" || headTypeFilter.size === 0 || headTypeFilter.has((c.prospect_role ?? "").trim())) &&
+  const matches = (c: Prospect, skip: "role" | "dept" | "level" | null) =>
+    (skip === "role" || roleFilter.size === 0 || roleFilter.has((c.prospect_role ?? "").trim())) &&
     (skip === "dept" || deptFilter.size === 0 || deptFilter.has((c.prospect_department ?? "").trim())) &&
     (skip === "level" || levelFilter.size === 0 || levelFilter.has((c.prospect_level ?? "").trim()))
-  const headTypeOptions = useMemo(
-    () => sortByCount(companyContacts.filter((c) => matches(c, "head")).map((c) => (c.prospect_role ?? "").trim())),
+  const roleOptions = useMemo(
+    () => sortByCount(companyContacts.filter((c) => matches(c, "role")).map((c) => (c.prospect_role ?? "").trim())),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [companyContacts, deptFilter, levelFilter]
   )
   const deptOptions = useMemo(
     () => sortByCount(companyContacts.filter((c) => matches(c, "dept")).map((c) => (c.prospect_department ?? "").trim())),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [companyContacts, headTypeFilter, levelFilter]
+    [companyContacts, roleFilter, levelFilter]
   )
   const levelOptions = useMemo(
     () => sortByCount(companyContacts.filter((c) => matches(c, "level")).map((c) => (c.prospect_level ?? "").trim())),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [companyContacts, headTypeFilter, deptFilter]
+    [companyContacts, roleFilter, deptFilter]
   )
   const filteredContacts = useMemo(() => {
     const q = contactQuery.trim().toLowerCase()
@@ -160,9 +160,9 @@ export function ProspectDetailsDialog({
         (!q || [prospectFullName(c), c.prospect_title, c.prospect_department, c.prospect_city].some((v) => (v ?? "").toLowerCase().includes(q)))
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companyContacts, contactQuery, headTypeFilter, deptFilter, levelFilter])
+  }, [companyContacts, contactQuery, roleFilter, deptFilter, levelFilter])
 
-  useEffect(() => setPagination((prev) => ({ ...prev, pageIndex: 0 })), [contactQuery, headTypeFilter, deptFilter, levelFilter])
+  useEffect(() => setPagination((prev) => ({ ...prev, pageIndex: 0 })), [contactQuery, roleFilter, deptFilter, levelFilter])
 
   const contactTable = useTable({
     features: dataTableFeatures,
@@ -231,8 +231,8 @@ export function ProspectDetailsDialog({
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("")
   const engaged = isEngagedProspect(p)
-  const headType = p.prospect_role?.trim()
-  const showHeadType = Boolean(headType && headType.toLowerCase() !== "others")
+  const prospectRole = p.prospect_role?.trim()
+  const showProspectRole = Boolean(prospectRole && prospectRole.toLowerCase() !== "others")
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -250,7 +250,7 @@ export function ProspectDetailsDialog({
                 {engaged && (
                   <span className="inline-flex h-5 items-center rounded-md bg-include/[0.08] px-1.5 text-xs font-medium text-include-strong">Engaged</span>
                 )}
-                {showHeadType && headType && <HeadTypeBadge headType={headType} />}
+                {showProspectRole && prospectRole && <ProspectRoleBadge prospectRole={prospectRole} />}
               </div>
               <p className="mt-0.5 text-[13px] text-muted-foreground">
                 {p.prospect_title}
@@ -341,7 +341,7 @@ export function ProspectDetailsDialog({
                         </label>
                         <FilterMenu label="Department" options={deptOptions} selected={deptFilter} {...filterHandlers("prospect_department", setDeptFilter)} />
                         <FilterMenu label="Level" options={levelOptions} selected={levelFilter} {...filterHandlers("prospect_level", setLevelFilter)} />
-                        <FilterMenu label="Head type" options={headTypeOptions} selected={headTypeFilter} {...filterHandlers("prospect_head_type", setHeadTypeFilter)} />
+                        <FilterMenu label="Role" options={roleOptions} selected={roleFilter} {...filterHandlers("prospect_role", setRoleFilter)} />
                       </div>
                       <div className="flex flex-col overflow-hidden rounded-xl border bg-card">
                         {listLayout === "table" ? (

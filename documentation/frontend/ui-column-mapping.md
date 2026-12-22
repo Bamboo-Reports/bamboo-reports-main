@@ -66,7 +66,7 @@ Each section lists its less-used filters under a "More" divider (`moreFilterKeys
 
 ### 1.1 Account Attributes
 
-Rows are in config order. "Premium" means the filter sits behind "Show More".
+Rows are in config order. "Premium" means the filter sits under the "More" divider.
 
 | UI Label | Filter State Key | Database Column | Table | Filter Type | Notes |
 |----------|-----------------|-----------------|-------|-------------|-------|
@@ -106,12 +106,12 @@ Rows are in config order. "Premium" means the filter sits behind "Show More".
 
 ### 1.3 Prospect Attributes
 
-This section has no "Show More" gating.
+This section has no "More" divider.
 
 | UI Label | Filter State Key | Database Column | Table | Filter Type | Notes |
 |----------|-----------------|-----------------|-------|-------------|-------|
 | Job Title | `prospectTitleKeywords` | `prospect_title` | `prospects` | Keyword | |
-| Role | `prospectHeadTypeValues` | `prospect_role` | `prospects` | Multi-select | Values such as "GCC Head", "HR Head" |
+| Role | `prospectRoleValues` | `prospect_role` | `prospects` | Multi-select | Values such as "GCC Head", "HR Head" |
 | Seniority Level | `prospectLevelValues` | `prospect_level` | `prospects` | Multi-select | |
 | Department | `prospectDepartmentValues` | `prospect_department` | `prospects` | Multi-select | |
 | City | `prospectCityValues` | `prospect_city` | `prospects` | Multi-select | |
@@ -267,7 +267,7 @@ Quick filters: **Centre Type** (`center_type`) and **Headcount Range** (`center_
 
 #### Prospects Tab
 
-Quick filters: **Head Type** (`prospect_role`), **Department** (`prospect_department`), **Level** (`prospect_level`). Results are `ProspectGridCard`s (`components/cards/prospect-grid-card.tsx`), 6 per page:
+Quick filters: **Role** (`prospect_role`), **Department** (`prospect_department`), **Level** (`prospect_level`). Results are `ProspectGridCard`s (`components/cards/prospect-grid-card.tsx`), 6 per page:
 
 | Card Element | Database Column | Table |
 |--------------|----------------|-------|
@@ -388,7 +388,7 @@ Shown only for engaged prospects with a `ps_unique_key`. Loaded from `/api/prosp
 
 #### More Contacts From {account}
 
-Other prospects of the same account, with quick filters **Head Type** (`prospect_role`), **Department** (`prospect_department`) and **Level** (`prospect_level`), shown as prospect grid cards.
+Other prospects of the same account, with quick filters **Role** (`prospect_role`), **Department** (`prospect_department`) and **Level** (`prospect_level`), shown as prospect grid cards.
 
 ---
 
@@ -514,7 +514,7 @@ Only changes to `accounts`, `centers` and `prospects` are shown (`UI_VISIBLE_NOT
 
 ## 8. Export (Excel)
 
-**Source files:** `lib/exports/server-builder.ts` (`buildServerExport`), `app/api/exports/generate/route.ts`, `components/export/export-dialog.tsx`, `components/exports/exports-dialog.tsx`
+**Source files:** `lib/exports/server-builder.ts` (`buildServerExport`), `app/api/exports/generate/route.ts`, `components/exports/export-dialog.tsx`, `components/exports/exports-dialog.tsx`
 
 The export is built on the server with ExcelJS. Each sheet is a `SELECT *` of its table (all rows, or rows limited by the current filters, the selected accounts, the selected centre keys or the selected `ps_unique_key`s). **Column headers are the raw database column names**: there is no friendly-name mapping. The column set is every key present in the returned rows, in first-seen order. `account_hq_revenue` is normalized from BigInt/string to a number.
 
@@ -637,7 +637,7 @@ Columns referenced by the UI, by table. "Export" is omitted: every column of `ac
 |--------|---------|
 | `account_global_legal_name` | Prospects table, Prospect dialog, Account dialog (Prospects tab) |
 | `center_name` | Prospect dialog (Centre) |
-| `prospect_role` | Filter (Role), Prospect dialog and grid card badges, quick filters (Head Type) |
+| `prospect_role` | Filter (Role), Prospect dialog and grid card badges, quick filters (Role) |
 | `prospect_city` | Filter, Prospects table, Prospect dialog |
 | `prospect_country` | Prospects table (fallback), Prospect dialog |
 | `prospect_current_year` | Prospect dialog (Current Role Since) |

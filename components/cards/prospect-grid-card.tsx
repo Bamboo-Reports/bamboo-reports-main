@@ -2,7 +2,7 @@ import { memo } from "react"
 import { RiArrowRightUpLine, RiExternalLinkLine, RiEyeLine, RiFileCopyLine } from "@remixicon/react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { HeadTypeBadge, isHighlightedHeadType } from "@/components/ui/head-type-badge"
+import { ProspectRoleBadge, isHighlightedProspectRole } from "@/components/ui/prospect-role-badge"
 import { TruncatedText } from "@/components/ui/truncated-text"
 import {
   ContextMenu,
@@ -59,7 +59,7 @@ export const ProspectGridCard = memo(({ prospect, onClick }: ProspectGridCardPro
                 </h3>
                 <TruncatedText text={accountName} className="text-sm text-muted-foreground mt-1" />
               </div>
-              {isHighlightedHeadType(prospect.prospect_role) && <HeadTypeBadge headType={prospect.prospect_role!} />}
+              {isHighlightedProspectRole(prospect.prospect_role) && <ProspectRoleBadge prospectRole={prospect.prospect_role!} />}
               {isEngagedProspect(prospect) && <EngagedIcon className="mt-0.5" />}
             </div>
             <div className="mt-auto flex flex-col gap-4">

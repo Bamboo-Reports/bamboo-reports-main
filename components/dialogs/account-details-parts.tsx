@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { RiArrowDownLine, RiArrowDownSLine, RiArrowUpLine } from "@remixicon/react"
+import { RiArrowDownSLine } from "@remixicon/react"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -89,49 +89,6 @@ export function FilterMenu({
       </DropdownMenuContent>
     </DropdownMenu>
   )
-}
-
-export type SortState<K extends string> = { key: K; dir: 1 | -1 }
-
-/** A table header that sorts its column; clicking again flips the order. */
-export function SortHeader<K extends string>({
-  label,
-  sortKey,
-  sort,
-  onSort,
-  className,
-}: {
-  label: string
-  sortKey: K
-  sort: SortState<K>
-  onSort: (next: SortState<K>) => void
-  className?: string
-}) {
-  const on = sort.key === sortKey
-  return (
-    <th
-      className={cn("sticky top-0 z-[1] h-9 whitespace-nowrap border-b bg-background px-3 text-left text-xs font-medium text-muted-foreground", className)}
-      aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}
-    >
-      <button
-        type="button"
-        onClick={() => onSort({ key: sortKey, dir: on ? (sort.dir === 1 ? -1 : 1) : 1 })}
-        className={cn("inline-flex items-center gap-1 hover:text-foreground", on && "text-foreground")}
-      >
-        {label}
-        {on && (sort.dir === 1 ? <RiArrowUpLine className="h-3.5 w-3.5" /> : <RiArrowDownLine className="h-3.5 w-3.5" />)}
-      </button>
-    </th>
-  )
-}
-
-/** Compares two optional strings, empty values last. */
-export function compareText(a: string | null | undefined, b: string | null | undefined): number {
-  const x = (a ?? "").trim()
-  const y = (b ?? "").trim()
-  if (!x && y) return 1
-  if (x && !y) return -1
-  return x.localeCompare(y, undefined, { numeric: true, sensitivity: "base" })
 }
 
 /** A labelled group of facts; rows without a value are left out, and an empty group is not drawn. */

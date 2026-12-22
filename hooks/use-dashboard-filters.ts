@@ -300,7 +300,7 @@ export function useDashboardFilters({
       functionNameValues: filters.functionNameValues,
       techSoftwareInUseKeywords: filters.techSoftwareInUseKeywords,
       prospectDepartmentValues: filters.prospectDepartmentValues,
-      prospectHeadTypeValues: filters.prospectHeadTypeValues,
+      prospectRoleValues: filters.prospectRoleValues,
       prospectLevelValues: filters.prospectLevelValues,
       prospectEngagedValues: filters.prospectEngagedValues,
       prospectCityValues: filters.prospectCityValues,

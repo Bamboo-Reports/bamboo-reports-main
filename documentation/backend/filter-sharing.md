@@ -40,7 +40,7 @@ Both are `REVOKE ALL ... FROM PUBLIC, anon` then `GRANT EXECUTE ... TO authentic
 
 `filter-shares-migration.sql` assumes `public.saved_filters` and `public.profiles` already exist (see [Supabase Auth Setup](supabase-auth-setup.md) and [Saved Filters](supabase-saved-filters.md)). Apply migrations in this order for a fresh project (files are in `documentation/backend/sql/` unless noted):
 
-1. `supabase-auth-setup` (create `profiles` and `set_updated_at()`), with `lib/tour/migration.sql` run before its column grants, since they name `tour_completed_at` / `tour_version`. On an existing project without `role`, `profiles-role-migration.sql` goes here too, also after the tour migration.
+1. `supabase-auth-setup` (create `profiles` and `set_updated_at()`), with `documentation/backend/sql/product-tour-migration.sql` run before its column grants, since they name `tour_completed_at` / `tour_version`. On an existing project without `role`, `profiles-role-migration.sql` goes here too, also after the tour migration.
 2. `supabase-saved-filters` (`saved_filters`).
 3. `filter-shares-migration.sql` (needs `saved_filters` and `profiles`; defines `lookup_profile_by_email`).
 4. `account-lists-migration.sql` (only needs `auth.users`; defines its own trigger function).
