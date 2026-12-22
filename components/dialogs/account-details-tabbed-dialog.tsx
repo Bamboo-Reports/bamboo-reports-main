@@ -34,7 +34,7 @@ import { useRecordHistory } from "@/contexts/record-history-context"
 import { accountHistoryItem } from "@/lib/dashboard/record-history"
 import { captureEvent } from "@/lib/analytics/client"
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events"
-import { cn, ensureAbsoluteUrl } from "@/lib/utils"
+import { ensureAbsoluteUrl } from "@/lib/utils"
 import { knownText } from "@/lib/utils/helpers"
 import {
   FactGroup,
@@ -669,7 +669,7 @@ export function AccountDetailsDialog({
                   </label>
                   <FilterMenu label="Department" options={prospectDeptOptions} selected={prospectDeptFilter} {...filterHandlers("prospect_department", setProspectDeptFilter)} />
                   <FilterMenu label="Level" options={prospectLevelOptions} selected={prospectLevelFilter} {...filterHandlers("prospect_level", setProspectLevelFilter)} />
-                  <FilterMenu label="Head type" options={prospectHeadTypeOptions} selected={prospectHeadTypeFilter} {...filterHandlers("prospect_head_type", setProspectHeadTypeFilter)} />
+                  <FilterMenu label="Role" options={prospectHeadTypeOptions} selected={prospectHeadTypeFilter} {...filterHandlers("prospect_head_type", setProspectHeadTypeFilter)} />
                   <span className="ml-auto text-xs tabular-nums text-muted-foreground">
                     {filteredProspects.length === accountProspects.length ? (
                       `${accountProspects.length.toLocaleString("en-US")} prospects`

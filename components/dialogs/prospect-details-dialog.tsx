@@ -341,7 +341,7 @@ export function ProspectDetailsDialog({
                         </label>
                         <FilterMenu label="Department" options={deptOptions} selected={deptFilter} {...filterHandlers("prospect_department", setDeptFilter)} />
                         <FilterMenu label="Level" options={levelOptions} selected={levelFilter} {...filterHandlers("prospect_level", setLevelFilter)} />
-                        <FilterMenu label="Head type" options={headTypeOptions} selected={headTypeFilter} {...filterHandlers("prospect_head_type", setHeadTypeFilter)} />
+                        <FilterMenu label="Role" options={headTypeOptions} selected={headTypeFilter} {...filterHandlers("prospect_head_type", setHeadTypeFilter)} />
                       </div>
                       <div className="flex flex-col overflow-hidden rounded-xl border bg-card">
                         {listLayout === "table" ? (
