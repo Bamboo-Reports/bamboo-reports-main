@@ -252,16 +252,6 @@ def resolve_table_row_label(table: str, row_new: pd.Series, row_old: pd.Series) 
     return None
 
 
-def get_common_record_count(old_df: pd.DataFrame, new_df: pd.DataFrame, table: str) -> int:
-    if old_df.empty or new_df.empty:
-        return 0
-    old_norm = prepare_table_identity_index(old_df, table)
-    new_norm = prepare_table_identity_index(new_df, table)
-    if old_norm.empty or new_norm.empty:
-        return 0
-    return len(old_norm.index.intersection(new_norm.index))
-
-
 def compute_table_field_changes(
     old_df: pd.DataFrame, new_df: pd.DataFrame, table: str, tracked_fields: List[str],
 ) -> List[Dict[str, Optional[str]]]:

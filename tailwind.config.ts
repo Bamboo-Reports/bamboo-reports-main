@@ -88,22 +88,6 @@ const config: Config = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		keyframes: {
-  			'accordion-down': {
-  				from: {
-  					height: '0'
-  				},
-  				to: {
-  					height: 'var(--radix-accordion-content-height)'
-  				}
-  			},
-  			'accordion-up': {
-  				from: {
-  					height: 'var(--radix-accordion-content-height)'
-  				},
-  				to: {
-  					height: '0'
-  				}
-  			},
   			'shimmer': {
   				'0%': {
   					transform: 'translateX(-100%)'
@@ -122,8 +106,6 @@ const config: Config = {
   			}
   		},
   		animation: {
-  			'accordion-down': 'accordion-down 0.15s cubic-bezier(0.4, 0, 0.2, 1)',
-  			'accordion-up': 'accordion-up 0.15s cubic-bezier(0.4, 0, 0.2, 1)',
   			'shimmer': 'shimmer 1.5s linear infinite',
   			'chart-wave': 'chart-wave 6s linear infinite'
   		}
