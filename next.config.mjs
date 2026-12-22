@@ -16,6 +16,10 @@ const nextConfig = {
       { source: "/ingest/:path*", destination: "https://us.i.posthog.com/:path*" },
     ]
   },
+  // Loaded with Node's own require instead of being bundled: its unzipper
+  // dependency has an optional S3 feature, and bundling fails looking for the
+  // AWS SDK that feature needs.
+  serverExternalPackages: ["exceljs"],
   logging: {
     browserToTerminal: true,
   },
