@@ -326,7 +326,7 @@ Technologies for managing form state and validating user input.
 | | |
 |---|---|
 | **What it is** | A TypeScript-first schema validation library |
-| **Version** | 3.24.1 |
+| **Version** | 4.x |
 | **Why we use it** | Validates external inputs (form submissions, saved filter JSON) at runtime. Provides type inference so validation schemas and TypeScript types stay in sync |
 | **Package** | `zod` |
 

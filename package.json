@@ -15,7 +15,7 @@
     "start": "next start"
   },
   "dependencies": {
-    "@hookform/resolvers": "^3.9.1",
+    "@hookform/resolvers": "^5.9.2",
     "@neondatabase/serverless": "^1.0.2",
     "@prisma/adapter-neon": "^7.10.1",
     "@prisma/client": "^7.10.1",
@@ -61,7 +61,7 @@
     "tailwindcss-animate": "^1.0.7",
     "ws": "^8.21.0",
     "yahoo-finance2": "^3.13.2",
-    "zod": "^3.24.1"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.2",
@@ -84,6 +84,7 @@
     "postcss": "$postcss",
     "tmp": "0.2.7",
     "uuid": "11.1.1",
+    "unzipper": "0.12.5",
     "effect": "3.22.6",
     "mysql2": "3.27.0"
   }
