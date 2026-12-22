@@ -6,7 +6,7 @@ This document describes the high-level architecture of the Bamboo Reports applic
 
 ## 1. Core Architecture Pattern: Route Handlers & Client Components
 
-The application uses the **Next.js App Router**. Warehouse reads go through **Route Handlers** in `app/api/**`, which verify the Supabase bearer token, apply per-user rate limits, translate filters to parameterized SQL and serve responses through a shared cache. **Server Actions** remain only for notifications (`app/actions/notifications.ts`) and system diagnostics (`app/actions/system.ts`).
+The application uses the **Next.js App Router**. Warehouse reads go through **Route Handlers** in `app/api/**`, which verify the Supabase bearer token, apply per-user rate limits, translate filters to parameterized SQL and serve responses through a shared cache. **Server Actions** remain only for notifications (`app/actions/notifications.ts`).
 
 ### Data Flow
 
@@ -21,11 +21,11 @@ User Interaction
     → UI Re-render
 ```
 
-Notifications and diagnostics still use Server Actions:
+Notifications still use Server Actions:
 
 ```
 Component Mount / User Action
-    → Server Action (app/actions/notifications.ts, app/actions/system.ts)
+    → Server Action (app/actions/notifications.ts)
     → Prisma Client Query with Retry Logic (lib/db/prisma.ts)
     → Neon PostgreSQL
     → Serialized Response
@@ -54,18 +54,17 @@ This section is the single source for the repo layout; the README only shows the
 | `prisma/` | Prisma schema for the Neon warehouse |
 | `tests/` | Vitest suites. See [Testing Guide](testing-guide.md) |
 | `public/` | Static assets, including `data/admin-1.geojson` |
-| `documentation/` | Technical docs; `archive/` holds historical reports |
+| `documentation/` | Technical docs; `backend/sql/` holds the Supabase migrations and `archive/` holds historical reports |
+| `mockups/` | Standalone HTML design mockups, kept for reference. The app does not load them |
 
 ### 2.1 `app/` (Routes & Actions)
 
 -   **`api/**`**: Warehouse reads (Route Handlers): `dashboard/{summary,facets,charts}`, `<entity>/query`, `centers/map`, `accounts/[name]/related`, `search`, `accounts/autocomplete`, built on `lib/dashboard/filtering-sql.ts` and `lib/db/warehouse.ts`. See [Server-Mode Dashboard](backend/server-dashboard-mode.md).
 -   **`actions/notifications.ts`**: Notification tracking (recently updated accounts and records, read status).
--   **`actions/system.ts`**: System diagnostics and health checks.
 -   **`page.tsx`**: Main dashboard entry point and UI orchestrator. Wires auth, data loading, filtering hooks, and layout composition.
 -   **`providers.tsx`**: Application-level providers (PostHog analytics).
 -   **`(auth)/`**: Auth route group: `signin/`, `forgot-password/`, `reset-password/`. There is no signup page: an admin creates accounts, and `/signup` redirects to `/signin` (`next.config.mjs`).
--   **`actions.ts`**: Re-exports the notification Server Actions.
--   **`layout.tsx`**, **`not-found.tsx`**, **`global-error.tsx`**: Root layout (renders `components/maintenance-page.tsx` when `NEXT_PUBLIC_MAINTENANCE_MODE` is set), 404 page and last-resort error boundary.
+-   **`layout.tsx`**, **`not-found.tsx`**, **`global-error.tsx`**: Root layout (renders `components/states/maintenance-page.tsx` when `NEXT_PUBLIC_MAINTENANCE_MODE` is set), 404 page and last-resort error boundary.
 -   **`api/financials/`**: Authed, rate-limited proxy for Yahoo Finance data (built on `lib/finance/financial-info.ts`).
 -   **`api/exports/`**: Route Handlers for generating, listing, and re-downloading user exports.
 -   **Rule:** Neon database access runs only on the server: `app/actions/*`, `app/api/*`, and the server-side query modules they call (`lib/dashboard/*`, `lib/exports/server-builder.ts`), all through `lib/db/prisma.ts` and `lib/db/warehouse.ts`. Supabase Auth, RLS-backed user tables, and Storage continue to use Supabase client/service-role APIs.
@@ -82,22 +81,21 @@ Organized by feature domain:
 | `charts/` | Highcharts donut charts and the Technology treemap (plain HTML, laid out by `lib/charts/tech-treemap-layout.ts`) |
 | `dashboard/` | Summary cards with filtered vs. total counts |
 | `dialogs/` | Tabbed detail views for Accounts, Centers, Prospects |
-| `export/` | Excel export workflow and dialog |
-| `exports/` | "My exports" dialog for re-downloading archived exports |
-| `filters/` | Sidebar filter UI, multi-select controls, keyword inputs |
+| `exports/` | "Export" dialog that builds an Excel export, and the "My exports" dialog for re-downloading archived ones |
+| `filters/` | Sidebar filter UI, multi-select controls, keyword inputs, saved filters and account lists |
 | `history/` | Recently viewed history dialog |
 | `layout/` | Header component |
 | `maps/` | MapLibre cluster map and state choropleth map |
 | `notifications/` | Notification bell dropdown |
 | `search/` | Global search with alias-aware account matching |
-| `states/` | Full-page loading skeleton (`LoadingState`), dashboard load error (`ErrorState`), in-place empty states |
+| `states/` | Full-page loading skeleton (`LoadingState`), dashboard load error (`ErrorState`), maintenance screen (`MaintenancePage`), in-place empty states |
 | `tables/` | Data grid row components (AccountRow, CenterRow, etc.) |
 | `tabs/` | Tab views (Accounts, Centers, Prospects, Services) |
 | `ui/` | Shared design system primitives (shadcn/ui) plus skeleton primitives (`skeleton.tsx`, `chart-wave-skeleton.tsx`, `data-skeletons.tsx`) |
 
 Key components:
 -   **`filters/filters-sidebar.tsx`**: Composes filter sections and saved-filter controls; state lives in hooks at the page level.
--   **`saved-filters-manager.tsx`**: Encapsulates all Supabase interaction for saving/loading user filter preferences.
+-   **`filters/saved-filters-manager.tsx`**: Encapsulates all Supabase interaction for saving/loading user filter preferences.
 -   **`maps/centers-choropleth-map.tsx`**: State-level choropleth with disputed boundary alias handling.
 -   **`brand/brand-page.tsx`**: One frame for the auth, load error, 404, global error and maintenance screens, so they share the dashboard's gradient and brand lockup. See [Standalone Screens](frontend/standalone-screens.md).
 -   **`states/loading-state.tsx`**: A ghost of the dashboard shell (header, rail, five summary cards, chart card) shown before the first payload, so data fills into the same structure instead of swapping screens.
@@ -127,7 +125,7 @@ Key components:
 | `auth/` | Role-based access control and server-side token verification (see [RBAC & Auth Guards](backend/rbac-and-auth-guards.md)) |
 | `cache/` | Two-tier response cache: in-process L1 with residency cap + optional Upstash Redis L2 (see [Caching and Rate Limiting](backend/caching-and-rate-limiting.md)) |
 | `accounts/` | Account list parsing, storage and name matching for account lists |
-| `config/` | Environment label, dashboard access, filter availability and premium filter reveal, notification settings |
+| `config/` | Environment label, filter metadata and "More" grouping, notification settings |
 | `dashboard/` | Dashboard-specific data transformation utilities |
 | `db/` | Prisma Client singleton for Neon PostgreSQL warehouse access with retry logic |
 | `exports/` | Export request client and server-side ExcelJS workbook builder |
@@ -168,13 +166,7 @@ Managed by Supabase Auth.
 -   **Guard:** `useAuthGuard` hook redirects unauthenticated users.
 -   **Profile:** Fetched from `public.profiles` table; provides role-based access (`viewer` / `admin`).
 
-### 3.3 Deployment Capability State
-Deployment-level packaging is config-driven.
--   **Top-level sections:** `lib/config/dashboard-access.ts` controls whether Accounts, Centers, and Prospects are accessible.
--   **Enforcement:** The same access config is consumed by the dashboard page, search flows, export workflow, and server-side export route.
--   **Goal:** Support client-specific packaging without branching the main dashboard implementation.
-
-### 3.4 Notification State
+### 3.3 Notification State
 Managed by `useNotifications` hook.
 -   **Data source:** `audit.field_change_events` and `audit.user_notification_state` (per-user last-read timestamp) tables.
 -   **Feature flag:** Controlled by `NEXT_PUBLIC_NOTIFICATIONS_ENABLED` environment variable.

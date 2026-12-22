@@ -27,6 +27,12 @@ describe("parseFilters", () => {
     ])
   })
 
+  it("accepts the role filter under its old name", () => {
+    const parsed = parseFilters({ prospectHeadTypeValues: [{ value: "HR Head", mode: "exclude" }] })
+    expect(parsed.prospectRoleValues).toEqual([{ value: "HR Head", mode: "exclude" }])
+    expect(parsed).not.toHaveProperty("prospectHeadTypeValues")
+  })
+
   it("ignores keys for filters that no longer exist", () => {
     const f = parseFilters({
       accountTypeValues: [{ value: "Public", mode: "include" }],

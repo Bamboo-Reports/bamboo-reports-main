@@ -78,8 +78,8 @@ gated("filtering-sql thorough cross-attribute report", () => {
     const accountPool: Record<string, string> = { accountHqCountryValues: "country", accountHqIndustryValues: "industry", accountHqRegionValues: "region", accountPrimaryCategoryValues: "primaryCategory", accountNasscomStatusValues: "nasscom", accountHqEmployeeRangeValues: "empRange" }
     const centerAttrs: Array<keyof Filters> = ["centerTypeValues", "centerFocusValues", "centerCityValues", "centerStateValues", "centerStatusValues", "centerEmployeesRangeValues"]
     const centerPool: Record<string, string> = { centerTypeValues: "centerType", centerFocusValues: "centerFocus", centerCityValues: "centerCity", centerStateValues: "centerState", centerStatusValues: "centerStatus", centerEmployeesRangeValues: "centerEmpRange" }
-    const prospectAttrs: Array<keyof Filters> = ["prospectDepartmentValues", "prospectHeadTypeValues", "prospectLevelValues", "prospectCityValues"]
-    const prospectPool: Record<string, string> = { prospectDepartmentValues: "dept", prospectHeadTypeValues: "head", prospectLevelValues: "level", prospectCityValues: "prospectCity" }
+    const prospectAttrs: Array<keyof Filters> = ["prospectDepartmentValues", "prospectRoleValues", "prospectLevelValues", "prospectCityValues"]
+    const prospectPool: Record<string, string> = { prospectDepartmentValues: "dept", prospectRoleValues: "head", prospectLevelValues: "level", prospectCityValues: "prospectCity" }
 
     const N = 60
     const results: Row[] = []

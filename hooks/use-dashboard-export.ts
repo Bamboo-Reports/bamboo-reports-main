@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from "react"
-import type { ExportDialog } from "@/components/export/export-dialog"
+import type { ExportDialog } from "@/components/exports/export-dialog"
 import { describeFilterFields as describeFields } from "@/components/filters/filter-description"
 import { useAccountLists } from "@/contexts/account-lists-context"
 import type { ExportDatasetKey } from "@/lib/utils/export-helpers"

@@ -55,7 +55,6 @@ export function useDashboardSearch({ currentScreenView, onSectionSelect, onReloa
     focus: searchFocus,
     setFocus: setSearchFocus,
     isOpen: isSearchOpen,
-    setIsOpen: setIsSearchOpen,
     handleOpen: handleSearchOpen,
     handleClose: handleSearchClose,
   } = useGlobalSearch({

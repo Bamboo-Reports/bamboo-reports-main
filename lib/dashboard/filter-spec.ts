@@ -62,7 +62,7 @@ export const SECTION_SPECS: Record<FilterSectionId, FieldSpec[]> = {
   ],
   prospects: [
     { kind: "values", key: "prospectTitleKeywords", label: "Job title" },
-    { kind: "values", key: "prospectHeadTypeValues", label: "Role" },
+    { kind: "values", key: "prospectRoleValues", label: "Role" },
     { kind: "values", key: "prospectLevelValues", label: "Level" },
     { kind: "values", key: "prospectDepartmentValues", label: "Department" },
     { kind: "values", key: "prospectCityValues", label: "City" },

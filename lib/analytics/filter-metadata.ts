@@ -145,7 +145,7 @@ export const FILTER_METADATA = {
     group: "prospect",
     inputType: "multi_select",
   },
-  prospectHeadTypeValues: {
+  prospectRoleValues: {
     label: "Role",
     group: "prospect",
     inputType: "multi_select",

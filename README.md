@@ -58,7 +58,6 @@ The dashboard covers six entities: accounts, centers, services, functions, tech 
 - Summary cards show the filtered count and the total count for each entity.
 - Highcharts donut charts break down accounts and centers by country, industry, revenue and headcount, and a treemap shows technologies.
 - The Accounts and Centers tabs switch between chart, map and table views. The Prospects tab has chart and table views.
-- `lib/config/dashboard-access.ts` turns the Accounts, Centers and Prospects sections on or off per deployment.
 - The MapLibre cluster map plots 5,000+ center locations on a Carto basemap that needs no API key.
 - A choropleth map shades Indian states by center count, using local Survey of India boundaries.
 
@@ -69,7 +68,7 @@ The dashboard covers six entities: accounts, centers, services, functions, tech 
 - The `ALL` / `GCCs` / `NON-GCCs` toggle limits tables, charts and exports to that set of accounts. It defaults to `GCCs`. The total on each summary card still counts every account.
 - Global search and the account filter match alternate account names, such as short legal names, brands, abbreviations, flagship products and former names. A "Known as" hint shows which alias matched.
 - Range sliders filter by HQ revenue, years in India and center incorporation year.
-- The account and center filter groups can hide premium filters behind `Show More`, configured in `lib/config/filters.ts`.
+- The account and center filter groups list their less-used filters under a "More" divider, configured in `lib/config/filters.ts`.
 - Saved filters are stored in Supabase, and Row-Level Security limits each user to their own.
 - A saved filter can be shared with a teammate by email. The recipient can read that one filter and nothing else.
 - Users can upload a client's account list, which `POST /api/accounts/match` maps to warehouse accounts using aliases. The list then works as an Account List filter, and it can be saved with a filter and shared. The code is in `lib/accounts`. See [Account Lists](documentation/backend/account-lists.md).
@@ -138,7 +137,7 @@ graph TD
 
 1. On first load, the client requests summary counts, filter options, charts and the first page of each table from separate Route Handlers. The old `GET /api/dashboard` route, which returned the full dataset for filtering in the browser, was removed on 2026-09-05.
 2. When a user changes a filter, `hooks/use-dashboard-filters.ts` updates React state, and `hooks/use-server-dashboard-data.ts` sends the new filter set to the server, which filters and aggregates in SQL.
-3. Warehouse reads go through the `app/api/**` Route Handlers, which build their SQL with `lib/dashboard/filtering-sql.ts`. User data goes through the Supabase client and the action files `app/actions/notifications.ts` and `app/actions/system.ts`.
+3. Warehouse reads go through the `app/api/**` Route Handlers, which build their SQL with `lib/dashboard/filtering-sql.ts`. User data goes through the Supabase client and the notification actions in `app/actions/notifications.ts`.
 4. The endpoints are `/api/dashboard/summary`, `/api/dashboard/facets`, `/api/dashboard/charts`, `/api/{accounts,centers,prospects}/query`, `/api/search` and `/api/centers/map`. Responses are cached in memory and in Upstash Redis, keyed on the filter state, and the ETL clears the cache after each import. See [Server-Mode Dashboard](documentation/backend/server-dashboard-mode.md) and [Caching and Rate Limiting](documentation/backend/caching-and-rate-limiting.md).
 
 ---
@@ -164,6 +163,7 @@ bamboo-reports-main/
 ├── prisma/           # Prisma schema for the Neon warehouse
 ├── tests/            # Vitest suites (see documentation/testing-guide.md)
 ├── public/           # Static assets (logos, images, boundary GeoJSON)
+├── mockups/          # Standalone HTML design mockups, kept for reference
 └── documentation/    # Technical docs (see Documentation Reference below)
 ```
 
@@ -195,8 +195,9 @@ bamboo-reports-main/
 
 3. Copy the example environment file and fill in your values:
     ```bash
-    cp .env.example .env.local
+    cp .env.example .env
     ```
+    Use `.env` rather than `.env.local`: the Prisma CLI and the real-data tests read only `.env`.
 
 4. Start the development server:
     ```bash
@@ -221,6 +222,8 @@ bamboo-reports-main/
 
 ## Environment variables
 
+`.env.example` lists every app setting. The ETL reads its own file, `etl/.env`; see [ETL Pipeline](documentation/backend/etl-pipeline.md).
+
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `DATABASE_URL` | **Yes** | Pooled Neon PostgreSQL connection string that Prisma Client uses at runtime. |
@@ -238,6 +241,7 @@ bamboo-reports-main/
 | `NEXT_PUBLIC_ENABLE_ANALYTICS` | No | Set to `true` to send PostHog events during local development. |
 | `NEXT_PUBLIC_POSTHOG_DEBUG` | No | Set to `true` to turn on PostHog debug logging. |
 | `POSTHOG_HOST` | No | PostHog host for server-side events from API routes. Defaults to `https://us.i.posthog.com`. |
+| `LOG_LEVEL` / `NEXT_PUBLIC_LOG_LEVEL` | No | Lowest level to log: `debug`, `info`, `warn` or `error`. Defaults to `debug` in development and `info` elsewhere. The `NEXT_PUBLIC_` name takes precedence and also applies in the browser. |
 | `NEXT_PUBLIC_NOTIFICATIONS_ENABLED` | No | Set to `enabled` or `disabled`. |
 | `NEXT_PUBLIC_MAINTENANCE_MODE` | No | Set to `true` to show a maintenance page instead of the dashboard. |
 | `NEXT_PUBLIC_ENVIRONMENT_LABEL` | No | Environment tag shown in the UI: `DEV`, `PROD` or empty. |
@@ -246,15 +250,10 @@ bamboo-reports-main/
 
 ## Deployment config
 
-Two config files change what a client deployment includes, without changes to the dashboard code:
+Every deployment gets the whole product: all three sections, every export dataset and every filter. There is no per-client or per-plan switch.
 
-- `lib/config/dashboard-access.ts` turns the `accounts`, `centers` and `prospects` sections on or off. Navigation, search and exports all follow it, and the server enforces it on exports.
-- `lib/config/filters.ts` turns individual filters on or off. Its `showMoreEnabled` and `premiumFilterKeys` settings control which account and center filters sit behind `Show More`.
-
-For example:
-
-- For a client that needs only accounts and prospects, set `centers` to `"disabled"` in `lib/config/dashboard-access.ts`.
-- For a client on standard filters only, set `showMoreEnabled: false` for that filter section in `lib/config/filters.ts`.
+- `lib/config/filters.ts` holds the filter metadata. `moreFilterKeys` lists the account and center filters shown under the "More" divider.
+- `NEXT_PUBLIC_NOTIFICATIONS_ENABLED` turns notifications on or off.
 
 ---
 

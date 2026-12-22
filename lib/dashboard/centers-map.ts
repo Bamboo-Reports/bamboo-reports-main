@@ -80,11 +80,6 @@ export function buildStateMapQuery(f: Filters): SqlQuery {
   return buildEntityAggregateQuery("centers", f, STATE_BRANCH.select, { where: STATE_BRANCH.where, groupBy: STATE_BRANCH.groupBy })
 }
 
-/** A city or state row from the combined statement, discriminated by `kind`. */
-export type CentersMapRow =
-  | ({ kind: "city" } & CityMapRow)
-  | ({ kind: "state" } & StateMapRow)
-
 /**
  * City and state aggregates in ONE statement: the filtered-centers cascade is
  * evaluated once and the two groupings are union-all branches over it. Both

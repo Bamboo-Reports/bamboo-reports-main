@@ -17,8 +17,7 @@ configuration, component usage, and troubleshooting.
 
 | Variable | Required | Description |
 | :--- | :--- | :--- |
-| `NEXT_PUBLIC_BRANDFETCH_CLIENT_ID` | **Yes** | Client ID from the [Brandfetch developer portal](https://developers.brandfetch.com/register). Public by design; it ships in every image URL. Without it the UI renders monogram fallbacks. |
-| `BRANDFETCH_API_KEY` | No | Server-side key for Brandfetch's separate Brand API (vector originals, brand metadata). Stored for future use; the logo embed does not use it. |
+| `NEXT_PUBLIC_BRANDFETCH_CLIENT_ID` | For logos | Client ID from the [Brandfetch developer portal](https://developers.brandfetch.com/register). Public by design; it ships in every image URL. Without it the UI renders monogram fallbacks. |
 
 ### 1.2 Data Requirements
 
@@ -136,8 +135,7 @@ interface CompanyLogoProps {
 
 ## 5. Security & Rate Limits
 
-- **Security:** The client ID is public by design. The `BRANDFETCH_API_KEY`
-  is secret; keep it server-side only.
+- **Security:** The client ID is public by design.
 - **Rate Limits:** Fair use of 500k requests/month, 1,000 requests per 5
   minutes per IP. The CDN sends `cache-control: immutable` (1 day), so
   browser caching absorbs most repeat views.

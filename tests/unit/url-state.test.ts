@@ -68,6 +68,12 @@ describe("dashboard url state", () => {
     expect(decoded.filters?.accountNameValues).toBeUndefined()
   })
 
+  it("opens links that carry the role filter under its old name", () => {
+    const values = [{ value: "HR Head", mode: "include" }]
+    const f = btoa(JSON.stringify({ prospectHeadTypeValues: values })).replace(/=+$/, "")
+    expect(decodeDashboardUrl(`?view=prospects&f=${f}`).filters).toEqual({ prospectRoleValues: values })
+  })
+
   it("ignores keys inherited from Object.prototype in a crafted link", () => {
     const crafted = btoa(JSON.stringify({ constructor: [1, 2], toString: [{ value: "x", mode: "include" }], centerCityValues: [{ value: "Pune", mode: "include" }] }))
     const decoded = decodeDashboardUrl(`?f=${crafted}`)

@@ -2,7 +2,7 @@
 
 This guide documents the implementation of the "Saved Filters" feature, which allows users to persist their complex filter configurations. It uses a dedicated table in Supabase with a `JSONB` column to store the flexible filter state.
 
-> **Context:** Reads and writes live in `hooks/use-saved-filters.ts` (browser Supabase client, RLS-scoped), consumed by `components/saved-filters-manager.tsx`. The canonical `Filters` type is in `lib/types.ts`.
+> **Context:** Reads and writes live in `hooks/use-saved-filters.ts` (browser Supabase client, RLS-scoped), consumed by `components/filters/saved-filters-manager.tsx`. The canonical `Filters` type is in `lib/types.ts`.
 
 ---
 
@@ -87,7 +87,7 @@ interface Filters {
 
   // Prospects
   prospectDepartmentValues: FilterValue[];
-  prospectHeadTypeValues: FilterValue[];
+  prospectRoleValues: FilterValue[];
   prospectLevelValues: FilterValue[];
   prospectEngagedValues: FilterValue[];
   prospectCityValues: FilterValue[];
@@ -157,6 +157,7 @@ for each row execute function public.set_updated_at();
 Saved filters stay valid when a filter is removed from the product.
 
 - `withFilterDefaults` copies only keys that `Filters` still has, and `parseFilters` on the server reads only known keys, so a removed filter's key in an old payload is dropped on load.
+- A renamed filter is listed in `RENAMED_FILTER_KEYS` (`lib/dashboard/defaults.ts`), so old saved filters, past exports and shared links keep working. `prospectHeadTypeValues` became `prospectRoleValues` this way.
 - Older payloads may still carry `accountSourceValues`, `accountTypeValues`, `accountDataCoverageValues` and `centerCountryValues` (filters that were removed). They are ignored: no migration is needed, and they do not count as active filters or affect results.
 
 ---

@@ -8,7 +8,7 @@ This guide details the authentication setup using Supabase, including the necess
 
 ## 1. Environment Variables
 
-Ensure these are set in your `.env.local` (for local development) and your deployment environment (Vercel).
+Ensure these are set in your `.env` (for local development) and your deployment environment (Vercel).
 
 | Variable | Description | Required |
 | :--- | :--- | :--- |
@@ -55,7 +55,7 @@ create unique index if not exists profiles_user_id_key on public.profiles(user_i
 
 RLS is **mandatory**. Without it, the table is publicly inaccessible or (if misconfigured) publicly writable. These policies ensure users can only access their own data.
 
-> **Order matters:** the column grant in step 5 names `tour_completed_at` and `tour_version`, which are added by `lib/tour/migration.sql`. Run that file after creating the table (2.1) and before this block, otherwise the `grant update (...)` fails with a missing-column error.
+> **Order matters:** the column grant in step 5 names `tour_completed_at` and `tour_version`, which are added by `documentation/backend/sql/product-tour-migration.sql`. Run that file after creating the table (2.1) and before this block, otherwise the `grant update (...)` fails with a missing-column error.
 
 ```sql
 -- 1. Enable RLS
@@ -114,11 +114,11 @@ before update on public.profiles
 for each row execute function public.set_updated_at();
 ```
 
-This definition leaves `search_path` unset. `sql/supabase-security-hardening-migration.sql` pins it with `alter function public.set_updated_at() set search_path = '';` (alongside other grant and policy tightening). Run it after this trigger and the other base migrations (`profiles-role-migration.sql`, saved filters, `filter-shares-migration.sql`, `user-exports-schema.sql`, `lib/tour/migration.sql`) exist, since it alters objects they create, and follow it with `sql/supabase-2026-10-cleanup-migration.sql`. Both are safe to re-run. The full order is in [Filter Sharing](filter-sharing.md#reading-this-as-a-migration-order-dependency).
+This definition leaves `search_path` unset. `sql/supabase-security-hardening-migration.sql` pins it with `alter function public.set_updated_at() set search_path = '';` (alongside other grant and policy tightening). Run it after this trigger and the other base migrations (`profiles-role-migration.sql`, saved filters, `filter-shares-migration.sql`, `user-exports-schema.sql`, `documentation/backend/sql/product-tour-migration.sql`) exist, since it alters objects they create, and follow it with `sql/supabase-2026-10-cleanup-migration.sql`. Both are safe to re-run. The full order is in [Filter Sharing](filter-sharing.md#reading-this-as-a-migration-order-dependency).
 
 ### 2.4 Add Roles to Existing `profiles` Tables
 
-If your `profiles` table already exists without the `role` column, run this migration (run `lib/tour/migration.sql` first; the final `grant update` references the tour columns):
+If your `profiles` table already exists without the `role` column, run this migration (run `documentation/backend/sql/product-tour-migration.sql` first; the final `grant update` references the tour columns):
 
 ```sql
 alter table public.profiles add column if not exists role text;

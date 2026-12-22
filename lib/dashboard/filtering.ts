@@ -60,7 +60,7 @@ type AvailableOptionsFilterState = Pick<
   | "functionNameValues"
   | "techSoftwareInUseKeywords"
   | "prospectDepartmentValues"
-  | "prospectHeadTypeValues"
+  | "prospectRoleValues"
   | "prospectLevelValues"
   | "prospectEngagedValues"
   | "prospectCityValues"
@@ -163,7 +163,7 @@ export function getFilteredData(
   const matchCenterSoftwareInUse = createKeywordMatcher(filters.techSoftwareInUseKeywords)
 
   const matchProspectDepartment = createValueMatcher(filters.prospectDepartmentValues)
-  const matchProspectHeadType = createValueMatcher(filters.prospectHeadTypeValues)
+  const matchProspectRole = createValueMatcher(filters.prospectRoleValues)
   const matchProspectLevel = createValueMatcher(filters.prospectLevelValues)
   const matchProspectEngaged = createValueMatcher(filters.prospectEngagedValues)
   const matchProspectCity = createValueMatcher(filters.prospectCityValues)
@@ -191,7 +191,7 @@ export function getFilteredData(
 
   const hasProspectFilters =
     filters.prospectDepartmentValues.length > 0 ||
-    filters.prospectHeadTypeValues.length > 0 ||
+    filters.prospectRoleValues.length > 0 ||
     filters.prospectLevelValues.length > 0 ||
     filters.prospectEngagedValues.length > 0 ||
     filters.prospectCityValues.length > 0 ||
@@ -266,7 +266,7 @@ export function getFilteredData(
     if (hasAccountFilters && !accountNameSet.has(prospect.account_global_legal_name)) continue
     const matchesProspect =
       matchProspectDepartment(prospect.prospect_department) &&
-      matchProspectHeadType(prospect.prospect_role) &&
+      matchProspectRole(prospect.prospect_role) &&
       matchProspectLevel(prospect.prospect_level) &&
       matchProspectEngaged(prospect.prospect_engaged) &&
       matchProspectCity(prospect.prospect_city) &&
@@ -485,8 +485,8 @@ export function getAvailableOptions(
     prospectDepartmentValues: mapToSortedArray(
       countValues(getFacetData("prospectDepartmentValues").filteredProspects, (prospect) => prospect.prospect_department)
     ),
-    prospectHeadTypeValues: mapToSortedArray(
-      countValues(getFacetData("prospectHeadTypeValues").filteredProspects, (prospect) => prospect.prospect_role)
+    prospectRoleValues: mapToSortedArray(
+      countValues(getFacetData("prospectRoleValues").filteredProspects, (prospect) => prospect.prospect_role)
     ),
     prospectLevelValues: mapToSortedArray(
       countValues(getFacetData("prospectLevelValues").filteredProspects, (prospect) => prospect.prospect_level)
